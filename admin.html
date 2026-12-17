@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>alhuda</title>
+<title>alshemmary</title>
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--pr:#0f766e;--pr2:#14b8a6;--rd:#dc2626;--or:#d97706;--gr:#16a34a;--bd:#e2e8f0}
 *{box-sizing:border-box;margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif}
@@ -687,7 +687,7 @@ const usersUI = `
             <h2 style="margin: 0 0 5px; font-size: 20px; color: white !important;">تسجيل الدخول للنظام</h2>
             <p style="margin: 0 0 20px; font-size: 13px; color: #94a3b8 !important;">اختر حسابك وأدخل كلمة المرور</p>
             <select id="login-user-select" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px; margin-bottom: 12px;"></select>
-            <input type="password" id="login-user-pass" placeholder="ادخل كلمة مرور المدير1234" onkeyup="if(event.key==='Enter') verifyUserLogin()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px; margin-bottom: 15px; box-sizing: border-box;">
+            <input type="password" id="login-user-pass" placeholder="ادخل كلمة مرور المدير" onkeyup="if(event.key==='Enter') verifyUserLogin()" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px; margin-bottom: 15px; box-sizing: border-box;">
             <button onclick="verifyUserLogin()" style="width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer;">دخول</button>
         </div>
     </div>
@@ -2974,7 +2974,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alhuda';
+    document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alshemmary';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
