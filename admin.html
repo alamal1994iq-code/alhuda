@@ -2908,17 +2908,113 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = "private_sync_;
+const SYNC_NODE = "private_sync_";
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
-let lastPushedHash = ";
-function isSystemEmpty() { return (!S.customers || S.customers.length === 0) && (!S.contracts || S.contracts.length === 0) && (!S.sales || S.sales.length === 0) && (!S.items || S.items.length === 0) && (!S.capital || S.capital === 0) && (appUsers.length === 1 && appUsers[0].pass === '1234'); }
-function pushFullDataAndUsers() { if (!navigator.onLine || cloudLock || isSystemEmpty()) return; const h = JSON.stringify({ S, appUsers }); if (h === lastPushedHash) return; const ts = Date.now(); fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updatedAt: ts, data: S, users: appUsers }) }).then(r => { if (r.ok) { lastPushedHash = h; cloudLastTs = ts; localStorage.setItem('aksat_last_sync_ts', String(ts)); } }).catch(() => {}); }
-function pullFullDataAndUsers() { if (!navigator.onLine || cloudLock) return; fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`).then(r => r.json()).then(rem => { if (!rem || !rem.data) return; const rTs = Number(rem.updatedAt || 0); if (isSystemEmpty() || rTs > cloudLastTs) { cloudLock = true; cloudLastTs = rTs; localStorage.setItem('aksat_last_sync_ts', String(rTs)); S = mig(Object.assign(def(), rem.data)); localStorage.setItem(K, JSON.stringify(S)); if (Array.isArray(rem.users) && rem.users.length > 0) { appUsers = rem.users; localStorage.setItem('aksat_users_list', JSON.stringify(appUsers)); if (typeof populateLoginUsers === 'function') populateLoginUsers(); } lastPushedHash = JSON.stringify({ S, appUsers }); updateTabTitle(); render(); setTimeout(() => { cloudLock = false; }, 1000); } }).catch(() => {}); }
-pullFullDataAndUsers(); setInterval(() => { pullFullDataAndUsers(); pushFullDataAndUsers(); }, 3500); window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
-function updateTabTitle() { document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alhuda'; } updateTabTitle(); const origSaveSetForTitle = saveSet; saveSet = function(f) { origSaveSetForTitle(f); updateTabTitle(); };
-function restoreFromCloudNow() { if (!navigator.onLine) return toast('لا يوجد اتصال بالإنترنت'); dlg('هل تريد استعادة كافة البيانات وكلمات المرور من السحابة الآن؟', false, () => { fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`).then(r => r.json()).then(rem => { if (!rem || !rem.data) return toast('لا توجد نسخة محفوظة في السحابة بعد'); cloudLock = true; cloudLastTs = Number(rem.updatedAt || Date.now()); localStorage.setItem('aksat_last_sync_ts', String(cloudLastTs)); S = mig(Object.assign(def(), rem.data)); localStorage.setItem(K, JSON.stringify(S)); if (Array.isArray(rem.users) && rem.users.length > 0) { appUsers = rem.users; localStorage.setItem('aksat_users_list', JSON.stringify(appUsers)); } lastPushedHash = JSON.stringify({ S, appUsers }); updateTabTitle(); render(); toast('تمت الاستعادة بنجاح!'); setTimeout(() => { cloudLock = false; }, 1000); }); }); }
-const origVSetForCloud = vSet; vSet = function() { let html = origVSetForCloud(); const t = cloudLastTs > 0 ? new Date(cloudLastTs).toLocaleString('ar-IQ') : 'بانتظار أول عملية'; const b = `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1;><div style=font-size:12px;color:#0f766e;margin-bottom:8px;>☁️ <b>المزامنة السحابية الحية نشطة</b> — آخر مزامنة: <span dir=ltr>${t}</span></div><button type=button class=btn g style=width:10010px;font-weight:bold; onclick=restoreFromCloudNow()>☁️ استعادة كافة البيانات من السحابة يدوياً</button></div>`; return html.replace('تصفير جميع البيانات</button></div></div>', 'تصفير جميع البيانات</button></div>' + b + '</div>'); };
+let lastPushedHash = "";
+
+function isSystemEmpty() {
+    return (!S.customers || S.customers.length === 0) &&
+           (!S.contracts || S.contracts.length === 0) &&
+           (!S.sales || S.sales.length === 0) &&
+           (!S.items || S.items.length === 0) &&
+           (!S.capital || S.capital === 0) &&
+           (appUsers.length === 1 && appUsers[0].pass === '1234');
+}
+
+function pushFullDataAndUsers() {
+    if (!navigator.onLine || cloudLock || isSystemEmpty()) return;
+    const h = JSON.stringify({ S: S, appUsers: appUsers });
+    if (h === lastPushedHash) return;
+    const ts = Date.now();
+    fetch(FIREBASE_DB_URL + "/" + SYNC_NODE + ".json", {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: ts, data: S, users: appUsers })
+    }).then(r => {
+        if (r.ok) {
+            lastPushedHash = h;
+            cloudLastTs = ts;
+            localStorage.setItem('aksat_last_sync_ts', String(ts));
+        }
+    }).catch(() => {});
+}
+
+function pullFullDataAndUsers() {
+    if (!navigator.onLine || cloudLock) return;
+    fetch(FIREBASE_DB_URL + "/" + SYNC_NODE + ".json?t=" + Date.now())
+        .then(r => r.json())
+        .then(rem => {
+            if (!rem || !rem.data) return;
+            const rTs = Number(rem.updatedAt || 0);
+            if (isSystemEmpty() || rTs > cloudLastTs) {
+                cloudLock = true;
+                cloudLastTs = rTs;
+                localStorage.setItem('aksat_last_sync_ts', String(rTs));
+                S = mig(Object.assign(def(), rem.data));
+                localStorage.setItem(K, JSON.stringify(S));
+                if (Array.isArray(rem.users) && rem.users.length > 0) {
+                    appUsers = rem.users;
+                    localStorage.setItem('aksat_users_list', JSON.stringify(appUsers));
+                    if (typeof populateLoginUsers === 'function') populateLoginUsers();
+                }
+                lastPushedHash = JSON.stringify({ S: S, appUsers: appUsers });
+                updateTabTitle();
+                render();
+                setTimeout(() => { cloudLock = false; }, 1000);
+            }
+        }).catch(() => {});
+}
+
+pullFullDataAndUsers();
+setInterval(() => {
+    pullFullDataAndUsers();
+    pushFullDataAndUsers();
+}, 3500);
+window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
+
+function updateTabTitle() {
+    document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alhuda';
+}
+updateTabTitle();
+const origSaveSetForTitle = saveSet;
+saveSet = function(f) {
+    origSaveSetForTitle(f);
+    updateTabTitle();
+};
+
+function restoreFromCloudNow() {
+    if (!navigator.onLine) return toast('لا يوجد اتصال بالإنترنت');
+    dlg('هل تريد استعادة كافة البيانات وكلمات المرور من السحابة الآن؟', false, () => {
+        fetch(FIREBASE_DB_URL + "/" + SYNC_NODE + ".json?t=" + Date.now())
+            .then(r => r.json())
+            .then(rem => {
+                if (!rem || !rem.data) return toast('لا توجد نسخة محفوظة في السحابة بعد');
+                cloudLock = true;
+                cloudLastTs = Number(rem.updatedAt || Date.now());
+                localStorage.setItem('aksat_last_sync_ts', String(cloudLastTs));
+                S = mig(Object.assign(def(), rem.data));
+                localStorage.setItem(K, JSON.stringify(S));
+                if (Array.isArray(rem.users) && rem.users.length > 0) {
+                    appUsers = rem.users;
+                    localStorage.setItem('aksat_users_list', JSON.stringify(appUsers));
+                }
+                lastPushedHash = JSON.stringify({ S: S, appUsers: appUsers });
+                updateTabTitle();
+                render();
+                toast('تمت الاستعادة بنجاح!');
+                setTimeout(() => { cloudLock = false; }, 1000);
+            });
+    });
+}
+
+const origVSetForCloud = vSet;
+vSet = function() {
+    let html = origVSetForCloud();
+    const t = cloudLastTs > 0 ? new Date(cloudLastTs).toLocaleString('ar-IQ') : 'بانتظار أول عملية';
+    const b = '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1;"><div style="font-size:12px;color:#0f766e;margin-bottom:8px;">☁️ <b>المزامنة السحابية الحية نشطة</b> — آخر مزامنة: <span dir="ltr">' + t + '</span></div><button type="button" class="btn g" style="width:100%;padding:10px;font-weight:bold;" onclick="restoreFromCloudNow()">☁️ استعادة كافة البيانات من السحابة يدوياً</button></div>';
+    return html.replace('تصفير جميع البيانات</button></div></div>', 'تصفير جميع البيانات</button></div>' + b + '</div>');
+};
 </script>
 <style>
 @media (max-width: 850px) {
