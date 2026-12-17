@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>alhuda aqsat</title>
+<title>alhuda</title>
 <style>
 :root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--pr:#0f766e;--pr2:#14b8a6;--rd:#dc2626;--or:#d97706;--gr:#16a34a;--bd:#e2e8f0}
 *{box-sizing:border-box;margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif}
@@ -2004,65 +2004,7 @@ tryPrint = function() {
     <\/script></body></html>`);
     doc.close();
 };
-// المزامنة الحية الشاملة المؤمّنة بين الهاتف والحاسوب
-let isPullingFromCloud = false;
-let lastCloudTimestamp = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
-
-function pushFullSystemToCloud() {
-    if (!navigator.onLine || isPullingFromCloud) return;
-    const nowTs = Date.now();
-    lastCloudTimestamp = nowTs;
-    localStorage.setItem('aksat_last_sync_ts', String(nowTs));
-
-    fetch(`${FIREBASE_DB_URL}/private_sync_.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ updatedAt: nowTs, data: S })
-    }).catch(() => {});
-}
-
-function pullFullSystemFromCloud() {
-    if (!navigator.onLine) return;
-    fetch(`${FIREBASE_DB_URL}/private_sync_.json?t=${Date.now()}`)
-        .then(res => res.json())
-        .then(remote => {
-            if (!remote || !remote.data || !remote.updatedAt) return;
-            if (Number(remote.updatedAt) > lastCloudTimestamp) {
-                isPullingFromCloud = true;
-                lastCloudTimestamp = Number(remote.updatedAt);
-                localStorage.setItem('aksat_last_sync_ts', String(lastCloudTimestamp));
-
-                S = mig(Object.assign(def(), remote.data));
-                localStorage.setItem(K, JSON.stringify(S));
-                render();
-                toast('🔄 تم تحديث البيانات من الجهاز الآخر');
-                setTimeout(() => { isPullingFromCloud = false; }, 1000);
-            }
-        })
-        .catch(() => {});
-}
-
-let lastLocalSnapshot = JSON.stringify(S);
-setInterval(() => {
-    const currentSnapshot = JSON.stringify(S);
-    if (currentSnapshot !== lastLocalSnapshot) {
-        lastLocalSnapshot = currentSnapshot;
-        pushFullSystemToCloud();
-    } else {
-        pullFullSystemFromCloud();
-    }
-}, 5000);
-pullFullSystemFromCloud();
-
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-
-    });
-}
-
-
-// ==========================================
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
 // إظهار نافذة (طباعة وصل / تعديل / إغلاق) فور إتمام البيع بالقسط
 // ==========================================
 const origInstM = instM;
@@ -2964,196 +2906,19 @@ document.addEventListener('click', (e) => {
         origDoPrintForDebtFix(fixedHtml, size);
     };
 // ==========================================
-// زر الاستعادة السحابية الفورية + حماية السحابة من الكتابة الفارغة
-// ==========================================
-const origPushFullSystem = pushFullSystemToCloud;
-pushFullSystemToCloud = function() {
-    // منع رفع بيانات فارغة فوق السحابة إذا كان الجهاز جديداً أو مفرمتاً
-    const isEmptyLocal = S.customers.length === 0 && S.contracts.length === 0 && S.sales.length === 0 && S.items.length === 0 && S.capital === 0;
-    if (isEmptyLocal && lastCloudTimestamp === 0) return;
-    origPushFullSystem();
-};
 
-function restoreFromCloudNow() {
-    if (!navigator.onLine) {
-        toast('⚠️ لا يوجد اتصال بالإنترنت حالياً');
-        return;
-    }
-    dlg('☁️ هل تريد استعادة كافة البيانات (الزبائن، الأقساط، الصندوق، المخزن) من السحابة الآن؟ سيتم استبدال البيانات الحالية.', false, () => {
-        toast('⏳ جاري جلب البيانات من السحابة...');
-        fetch(`${FIREBASE_DB_URL}/private_sync_.json?t=${Date.now()}`)
-            .then(res => res.json())
-            .then(remote => {
-                if (!remote || !remote.data) {
-                    toast('⚠️ لا توجد نسخة محفوظة في السحابة حتى الآن');
-                    return;
-                }
-                isPullingFromCloud = true;
-                lastCloudTimestamp = Number(remote.updatedAt || Date.now());
-                localStorage.setItem('aksat_last_sync_ts', String(lastCloudTimestamp));
-                S = mig(Object.assign(def(), remote.data));
-                localStorage.setItem(K, JSON.stringify(S));
-                lastLocalSnapshot = JSON.stringify(S);
-                render();
-                toast('✅ تم استعادة جميع البيانات من السحابة بنجاح!');
-                setTimeout(() => { isPullingFromCloud = false; }, 1000);
-            })
-            .catch(() => toast('❌ حدث خطأ أثناء الاتصال بالسحابة'));
-    });
-}
-
-// حقن زر الاستعادة السحابية ومؤشر آخر مزامنة داخل تبويب "الأمان والنسخ"
-const origVSetForCloud = vSet;
-vSet = function() {
-    let html = origVSetForCloud();
-    const lastSyncText = lastCloudTimestamp > 0
-        ? new Date(lastCloudTimestamp).toLocaleString('ar-IQ')
-        : 'لم تتم المزامنة بعد';
-
-    const cloudRestoreBlock = `
-        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
-            <div style="font-size: 12px; color: #0f766e; margin-bottom: 8px;">
-                ☁️ <b>المزامنة السحابية التلقائية نشطة</b> — آخر تحديث سحابي: <span dir="ltr">${lastSyncText}</span>
-            </div>
-            <button type="button" class="btn g" style="width: 100%; padding: 10px; font-weight: bold;" onclick="restoreFromCloudNow()">
-                ☁️ استعادة كافة البيانات من السحابة (عند تغيير أو فرمتة الهاتف)
-            </button>
-        </div>
-    `;
-    return html.replace('تصفير جميع البيانات</button></div></div>', 'تصفير جميع البيانات</button></div>' + cloudRestoreBlock + '</div>');
-};
-// تحديث اسم التبويب في المتصفح ليطابق اسم المحل تلقائياً
-function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alhuda aqsat';
-}
-updateTabTitle();
-const origSaveSetForTitle = saveSet;
-saveSet = function(f) {
-    origSaveSetForTitle(f);
-    updateTabTitle();
-};
-// ==========================================
-// المزامنة السحابية الحية والمستقلة (بدون أخطاء)
-// ==========================================
-const SYNC_NODE = "private_sync_ali2027";
+// المزامنة السحابية الموحدة
+const SYNC_NODE = "private_sync_;
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
-let lastPushedHash = "";
-
-function isSystemEmpty() {
-    if (!window.S) return true;
-    return (!S.customers || S.customers.length === 0) &&
-           (!S.contracts || S.contracts.length === 0) &&
-           (!S.sales || S.sales.length === 0) &&
-           (!S.items || S.items.length === 0) &&
-           (!S.capital || S.capital === 0);
-}
-
-// 1. رفع البيانات الكاملة إلى السحابة عند حدوث أي تغيير
-function pushSystemToCloudSafe() {
-    if (!navigator.onLine || cloudLock || isSystemEmpty()) return;
-    const currentHash = JSON.stringify(S);
-    if (currentHash === lastPushedHash) return;
-
-    const nowTs = Date.now();
-    fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ updatedAt: nowTs, data: S })
-    })
-    .then(r => {
-        if (r.ok) {
-            lastPushedHash = currentHash;
-            cloudLastTs = nowTs;
-            localStorage.setItem('aksat_last_sync_ts', String(nowTs));
-        }
-    })
-    .catch(() => {});
-}
-
-// 2. سحب البيانات من السحابة تلقائياً
-function pullSystemFromCloudSafe() {
-    if (!navigator.onLine || cloudLock) return;
-    fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`)
-        .then(res => res.json())
-        .then(remote => {
-            if (!remote || !remote.data) return;
-            const remoteTs = Number(remote.updatedAt || 0);
-
-            if (isSystemEmpty() || remoteTs > cloudLastTs) {
-                cloudLock = true;
-                cloudLastTs = remoteTs;
-                localStorage.setItem('aksat_last_sync_ts', String(remoteTs));
-                S = (typeof mig === 'function' && typeof def === 'function')
-                    ? mig(Object.assign(def(), remote.data))
-                    : remote.data;
-                if (typeof K !== 'undefined') localStorage.setItem(K, JSON.stringify(S));
-                lastPushedHash = JSON.stringify(S);
-                if (typeof updateTabTitle === 'function') updateTabTitle();
-                if (typeof render === 'function') render();
-                setTimeout(() => { cloudLock = false; }, 1000);
-            }
-        })
-        .catch(() => {});
-}
-
-pullSystemFromCloudSafe();
-setInterval(() => {
-    pullSystemFromCloudSafe();
-    pushSystemToCloudSafe();
-}, 4000);
-window.addEventListener('click', () => setTimeout(pushSystemToCloudSafe, 800));
-
-// 3. تحديث اسم التبويب
-function updateTabTitle() {
-    if (window.S) {
-        document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'نظام الأقساط والمبيعات';
-    }
-}
-updateTabTitle();
-
-// 4. زر الاستعادة اليدوية في الإعدادات
-function restoreFromCloudNow() {
-    if (!navigator.onLine) return (typeof toast === 'function' ? toast('⚠️ لا يوجد إنترنت') : alert('لا يوجد إنترنت'));
-    if (!confirm('هل تريد استعادة كافة البيانات من السحابة الآن؟')) return;
-    fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`)
-        .then(res => res.json())
-        .then(remote => {
-            if (!remote || !remote.data) return alert('لا توجد بيانات محفوظة في السحابة بعد');
-            cloudLock = true;
-            cloudLastTs = Number(remote.updatedAt || Date.now());
-            localStorage.setItem('aksat_last_sync_ts', String(cloudLastTs));
-            S = (typeof mig === 'function' && typeof def === 'function')
-                ? mig(Object.assign(def(), remote.data))
-                : remote.data;
-            if (typeof K !== 'undefined') localStorage.setItem(K, JSON.stringify(S));
-            lastPushedHash = JSON.stringify(S);
-            updateTabTitle();
-            if (typeof render === 'function') render();
-            if (typeof toast === 'function') toast('✅ تمت الاستعادة بنجاح!');
-            setTimeout(() => { cloudLock = false; }, 1000);
-        });
-}
-
-if (typeof vSet === 'function') {
-    const origVSetForCloud = vSet;
-    vSet = function() {
-        let html = origVSetForCloud();
-        const lastSyncText = cloudLastTs > 0 ? new Date(cloudLastTs).toLocaleString('ar-IQ') : 'بانتظار أول عملية';
-        const cloudRestoreBlock = `
-            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cbd5e1;">
-                <div style="font-size: 12px; color: #0f766e; margin-bottom: 8px;">
-                    ☁️ <b>المزامنة السحابية الحية نشطة</b> — آخر مزامنة: <span dir="ltr">${lastSyncText}</span>
-                </div>
-                <button type="button" class="btn g" style="width: 100%; padding: 10px; font-weight: bold;" onclick="restoreFromCloudNow()">
-                    ☁️ استعادة كافة البيانات من السحابة يدوياً
-                </button>
-            </div>
-        `;
-        return html.replace('تصفير جميع البيانات</button></div></div>', 'تصفير جميع البيانات</button></div>' + cloudRestoreBlock + '</div>');
-    };
-}
-
+let lastPushedHash = ";
+function isSystemEmpty() { return (!S.customers || S.customers.length === 0) && (!S.contracts || S.contracts.length === 0) && (!S.sales || S.sales.length === 0) && (!S.items || S.items.length === 0) && (!S.capital || S.capital === 0) && (appUsers.length === 1 && appUsers[0].pass === '1234'); }
+function pushFullDataAndUsers() { if (!navigator.onLine || cloudLock || isSystemEmpty()) return; const h = JSON.stringify({ S, appUsers }); if (h === lastPushedHash) return; const ts = Date.now(); fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updatedAt: ts, data: S, users: appUsers }) }).then(r => { if (r.ok) { lastPushedHash = h; cloudLastTs = ts; localStorage.setItem('aksat_last_sync_ts', String(ts)); } }).catch(() => {}); }
+function pullFullDataAndUsers() { if (!navigator.onLine || cloudLock) return; fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`).then(r => r.json()).then(rem => { if (!rem || !rem.data) return; const rTs = Number(rem.updatedAt || 0); if (isSystemEmpty() || rTs > cloudLastTs) { cloudLock = true; cloudLastTs = rTs; localStorage.setItem('aksat_last_sync_ts', String(rTs)); S = mig(Object.assign(def(), rem.data)); localStorage.setItem(K, JSON.stringify(S)); if (Array.isArray(rem.users) && rem.users.length > 0) { appUsers = rem.users; localStorage.setItem('aksat_users_list', JSON.stringify(appUsers)); if (typeof populateLoginUsers === 'function') populateLoginUsers(); } lastPushedHash = JSON.stringify({ S, appUsers }); updateTabTitle(); render(); setTimeout(() => { cloudLock = false; }, 1000); } }).catch(() => {}); }
+pullFullDataAndUsers(); setInterval(() => { pullFullDataAndUsers(); pushFullDataAndUsers(); }, 3500); window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
+function updateTabTitle() { document.title = (S.shop && S.shop !== 'اسم المحل') ? S.shop : 'alhuda'; } updateTabTitle(); const origSaveSetForTitle = saveSet; saveSet = function(f) { origSaveSetForTitle(f); updateTabTitle(); };
+function restoreFromCloudNow() { if (!navigator.onLine) return toast('لا يوجد اتصال بالإنترنت'); dlg('هل تريد استعادة كافة البيانات وكلمات المرور من السحابة الآن؟', false, () => { fetch(`${FIREBASE_DB_URL}/${SYNC_NODE}.json?t=${Date.now()}`).then(r => r.json()).then(rem => { if (!rem || !rem.data) return toast('لا توجد نسخة محفوظة في السحابة بعد'); cloudLock = true; cloudLastTs = Number(rem.updatedAt || Date.now()); localStorage.setItem('aksat_last_sync_ts', String(cloudLastTs)); S = mig(Object.assign(def(), rem.data)); localStorage.setItem(K, JSON.stringify(S)); if (Array.isArray(rem.users) && rem.users.length > 0) { appUsers = rem.users; localStorage.setItem('aksat_users_list', JSON.stringify(appUsers)); } lastPushedHash = JSON.stringify({ S, appUsers }); updateTabTitle(); render(); toast('تمت الاستعادة بنجاح!'); setTimeout(() => { cloudLock = false; }, 1000); }); }); }
+const origVSetForCloud = vSet; vSet = function() { let html = origVSetForCloud(); const t = cloudLastTs > 0 ? new Date(cloudLastTs).toLocaleString('ar-IQ') : 'بانتظار أول عملية'; const b = `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #cbd5e1;><div style=font-size:12px;color:#0f766e;margin-bottom:8px;>☁️ <b>المزامنة السحابية الحية نشطة</b> — آخر مزامنة: <span dir=ltr>${t}</span></div><button type=button class=btn g style=width:10010px;font-weight:bold; onclick=restoreFromCloudNow()>☁️ استعادة كافة البيانات من السحابة يدوياً</button></div>`; return html.replace('تصفير جميع البيانات</button></div></div>', 'تصفير جميع البيانات</button></div>' + b + '</div>'); };
 </script>
 <style>
 @media (max-width: 850px) {

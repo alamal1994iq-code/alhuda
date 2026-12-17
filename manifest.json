@@ -1,6 +1,6 @@
 {
-  "name": "alhuda aqsat",
-  "short_name": "alhuda aqsat",
+  "name": "alhuda",
+  "short_name": "alhuda",
   "start_url": "./admin.html",
   "display": "standalone",
   "background_color": "#0f172a",
