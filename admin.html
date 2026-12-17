@@ -71,7 +71,7 @@ input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-r
 <script>
 const K='aqsat_db_v1';
 const def=()=>({capital:0,pin:'',pinDel:false,shop:'اسم المحل',shopPhone:'',shopAddr:'',capPin:'',profPin:'',returns:[],damaged:[],customers:[],contracts:[],debts:[],items:[],sales:[],expenses:[],suppliers:[]});
-function mig(d){d.contracts=d.contracts||[];d.customers=(d.customers||[]).map(c=>{if(c.price!==undefined&&Array.isArray(c.payments)){d.contracts.push({id:Date.now()*1000+Math.floor(Math.random()*1000),custId:c.id,item:c.item,cost:c.cost,price:c.price,down:c.down,months:c.months,start:c.start,payments:c.payments});return{id:c.id,name:c.name,phone:c.phone,addr:c.addr,gName:c.gName,gPhone:c.gPhone}}return c});return d}
+function mig(d){d.customers=d.customers||[];d.contracts=d.contracts||[];d.debts=d.debts||[];d.sales=d.sales||[];d.items=d.items||[];d.expenses=d.expenses||[];d.suppliers=d.suppliers||[];d.returns=d.returns||[];d.damaged=d.damaged||[];d.contracts.forEach(c=>{c.payments=c.payments||[]});d.debts.forEach(x=>{x.payments=x.payments||[]});d.suppliers.forEach(u=>{u.debts=u.debts||[];u.payments=u.payments||[]});d.customers=(d.customers||[]).map(c=>{if(c.price!==undefined&&Array.isArray(c.payments)){d.contracts.push({id:Date.now()*1000+Math.floor(Math.random()*1000),custId:c.id,item:c.item,cost:c.cost,price:c.price,down:c.down,months:c.months,start:c.start,payments:c.payments});return{id:c.id,name:c.name,phone:c.phone,addr:c.addr,gName:c.gName,gPhone:c.gPhone}}return c});return d}
 let S=(()=>{try{const d=JSON.parse(localStorage.getItem(K));if(d)return mig(Object.assign(def(),d))}catch(e){}return def()})();
 let view='dash',q='';
 const $=s=>document.querySelector(s);
