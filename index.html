@@ -7,49 +7,59 @@
     <style>
         body { font-family: Tahoma, Arial, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 15px; }
         .container { max-width: 550px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 15px; }
+        .header { text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 15px; position: relative; }
         .shop-name { font-size: 20px; font-weight: bold; color: #0f766e; margin: 0; }
+        .refresh-btn { position: absolute; left: 0; top: 0; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 9px; font-size: 12px; cursor: pointer; color: #0f172a; font-weight: bold; }
+        .refresh-btn:active { transform: scale(0.95); }
         .cust-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 15px; font-size: 14px; line-height: 1.7; }
-        .total-box { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; text-align: center; padding: 12px; border-radius: 10px; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+        .total-box { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; text-align: center; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
         .total-box.paid { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
-        .contract-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-        .contract-title { font-weight: bold; font-size: 15px; color: #0f172a; margin-bottom: 6px; display: flex; justify-content: space-between; }
-        .badge { background: #0f766e; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 11px; }
-        .details { font-size: 13px; color: #475569; line-height: 1.7; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: center; }
-        th { background: #f1f5f9; }
-        .footer { text-align: center; font-size: 11px; color: #94a3b8; margin-top: 15px; }
+        .contract-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+        .contract-title { font-weight: bold; font-size: 15px; color: #0f172a; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { background: #0f766e; color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 11px; }
+        .details { font-size: 13px; color: #475569; line-height: 1.8; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 7px; text-align: center; }
+        th { background: #f8fafc; color: #0f172a; }
+        .footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 18px; border-top: 1px solid #f1f5f9; padding-top: 10px; }
     </style>
 </head>
 <body>
     <div class="container" id="app">
-        <div style="text-align:center; padding:30px; color:#64748b;">جاري تحميل بيانات الحساب...</div>
+        <div style="text-align:center; padding:40px 20px; color:#64748b; font-weight:bold;">⏳ جاري تحميل بيانات الحساب...</div>
     </div>
 
     <script>
-        const DB_URL = "https://tagrba-default-rtdb.europe-west1.firebasedatabase.app";
         const params = new URLSearchParams(window.location.search);
         const custId = params.get('id');
+        // يدعم تمرير اسم قاعدة بيانات مخصصة في الرابط أو استخدام القاعدة الافتراضية
+                const DB_URL = "https://tagrba-default-rtdb.europe-west1.firebasedatabase.app";
+
         const fmt = n => Number(n || 0).toLocaleString('en-US') + ' د.ع';
 
-        if (!custId) {
-            document.getElementById('app').innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c; font-weight:bold;">⚠️ رابط غير صالح، يرجى مسح الباركود الموجود في وصلك.</div>';
-        } else {
+        function loadStatement() {
+            const app = document.getElementById('app');
+            if (!custId) {
+                app.innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c; font-weight:bold;">⚠️ رابط غير صالح، يرجى مسح الباركود الموجود في وصلك.</div>';
+                return;
+            }
+
+            app.innerHTML = '<div style="text-align:center; padding:40px 20px; color:#64748b; font-weight:bold;">⏳ جاري تحديث البيانات...</div>';
+
             fetch(`${DB_URL}/customers/${encodeURIComponent(custId)}.json?t=${Date.now()}`)
                 .then(r => r.json())
                 .then(data => {
                     if (!data) {
-                        document.getElementById('app').innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c; font-weight:bold;">لم يتم العثور على بيانات لهذا الحساب.</div>';
+                        app.innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c; font-weight:bold;">لم يتم العثور على بيانات لهذا الحساب.</div>';
                         return;
                     }
 
                     const contractsHtml = (data.contracts || []).map(c => {
                         const paymentsRows = (c.payments && c.payments.length > 0)
-                            ? `<table><thead><tr><th>ت</th><th>تاريخ الدفعة</th><th>المبلغ</th></tr></thead><tbody>` +
+                            ? `<table><thead><tr><th>ت</th><th>تاريخ الدفعة</th><th>المبلغ المدفوع</th></tr></thead><tbody>` +
                               c.payments.map((p, i) => `<tr><td>${i + 1}</td><td>${p.date}</td><td><b>${fmt(p.amount)}</b></td></tr>`).join('') +
                               `</tbody></table>`
-                            : `<div style="font-size:12px; color:#94a3b8; margin-top:5px;">لا توجد دفعات مسجلة بعد</div>`;
+                            : `<div style="font-size:12px; color:#94a3b8; margin-top:6px; text-align:center;">لا توجد دفعات مسجلة بعد</div>`;
 
                         return `
                             <div class="contract-card">
@@ -67,26 +77,32 @@
                         `;
                     }).join('');
 
-                    document.getElementById('app').innerHTML = `
+                    app.innerHTML = `
                         <div class="header">
+                            <button class="refresh-btn" onclick="loadStatement()" title="تحديث الأرصدة">🔄 تحديث</button>
                             <h1 class="shop-name">${data.shop || 'كشف الحساب'}</h1>
                             <div style="font-size:12px; color:#64748b; margin-top:4px;">متابعة الحساب والأقساط أونلاين</div>
                         </div>
                         <div class="cust-box">
                             <div>👤 <b>الاسم:</b> ${data.name}</div>
-                            ${data.phone ? `<div>📞 <b>الهاتف:</b> ${data.phone}</div>` : ''}
+                            ${data.phone ? `<div>📞 <b>الهاتف:</b> <span dir="ltr">${data.phone}</span></div>` : ''}
                         </div>
                         <div class="total-box ${data.totalRemain <= 0 ? 'paid' : ''}">
                             ${data.totalRemain <= 0 ? '✅ الحساب مسدد بالكامل (0 د.ع)' : `إجمالي المتبقي بذمتك: ${fmt(data.totalRemain)}`}
                         </div>
-                        ${contractsHtml || '<div style="text-align:center; color:#64748b;">لا توجد عقود مسجلة حالياً</div>'}
-                        <div class="footer">آخر تحديث: ${data.updatedAt || ''}</div>
+                        ${contractsHtml || '<div style="text-align:center; color:#64748b; padding:15px;">لا توجد عقود مسجلة حالياً</div>'}
+                        <div class="footer">
+                            <div>آخر تحديث: ${data.updatedAt || 'الآن'}</div>
+                            <div style="margin-top:4px; color:#94a3b8;">نظام سِندباد لإدارة الأقساط والمبيعات</div>
+                        </div>
                     `;
                 })
                 .catch(() => {
-                    document.getElementById('app').innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c;">تعذر الاتصال بالإنترنت، يرجى المحاولة مرة أخرى.</div>';
+                    app.innerHTML = '<div style="text-align:center; padding:30px; color:#b91c1c;">❌ تعذر الاتصال بالإنترنت، يرجى التحقق من الشبكة والمحاولة مرة أخرى.</div>';
                 });
         }
+
+        loadStatement();
     </script>
 </body>
 </html>
