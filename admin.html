@@ -858,18 +858,7 @@ modal('سجل المورد: '+esc(s.name),`<h4>الاجل</h4><table><tr><th>ا�
 let lastP={h:'',w:true};
 function doPrint(html,size){const w=size=='80';lastP={h:html,w};$('#pa').className=w?'t80':'a4';$('#pa').innerHTML=html;$('#ps').textContent=w?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
 modal('معاينة الطباعة',`<div class="pv" style="border:1px dashed #94a3b8;padding:8px;background:#fff;${w?'max-width:302px;margin:auto;':''}">${html}</div><div style="margin-top:10px;text-align:center"><button type="button" class="btn" onclick="tryPrint()">🖨 طباعة</button><button type="button" class="btn l" onclick="openWin()">فتح في نافذة جديدة</button><button type="button" class="btn o" onclick="dlRcpt()">⬇️ تنزيل كملف</button></div><p class="mu" style="margin-top:10px;font-size:12px;text-align:center">إذا لم تعمل الطباعة هنا فالسبب قيود المعاينة. نزّل الوصل كملف، أو افتح ملف النظام مباشرة في Chrome ثم اطبع.</p>`,null,!w)}
-function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>alhuda</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}
-<script>
-isSystemEmpty = function() {
-    return (!S.customers || S.customers.length === 0) &&
-           (!S.contracts || S.contracts.length === 0) &&
-           (!S.sales || S.sales.length === 0) &&
-           (!S.items || S.items.length === 0) &&
-           (!S.capital || S.capital === 0) &&
-           false;
-};
-</script>
-</body></html>`;
+function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>alhuda</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();toast('تم التنزيل. افتح الملف واطبعه')}catch(e){toast('التنزيل غير متاح في هذه المعاينة')}}
 function tryPrint(){try{window.print()}catch(e){alert('الطباعة غير متاحة هنا. افتح الملف مباشرة في المتصفح أو استخدم "فتح في نافذة جديدة"')}}
 function openWin(){const w=window.open('','_blank');if(!w){alert('المتصفح منع النافذة المنبثقة. افتح ملف النظام مباشرة في المتصفح للطباعة');return}
