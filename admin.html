@@ -3626,7 +3626,7 @@ let cloudLock = false;
 let lastPushedHash = "";
 
 function isSystemEmpty() {
-    const defaultAdminOnly = (appUsers.length === 1 && appUsers[0].pass === '1234');
+                  const defaultAdminOnly = false;
     return (!S.customers || S.customers.length === 0) &&
            (!S.contracts || S.contracts.length === 0) &&
            (!S.sales || S.sales.length === 0) &&
