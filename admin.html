@@ -106,6 +106,202 @@ input,select,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-r
 
 </style>
 </head>
+<!-- ساعة سندباد الملكية (أم الميّالة) للواجهة الرئيسية -->
+<style>
+  #sb-royal-clock {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    z-index: 900;
+    background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 75%, #090d16 100%);
+    border: 4px solid #0f766e;
+    box-shadow:
+      0 0 0 2px #facc15,
+      0 14px 30px rgba(15, 23, 42, 0.45),
+      inset 0 0 18px rgba(0, 0, 0, 0.85);
+    user-select: none;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    overflow: hidden;
+  }
+  #sb-royal-clock:hover {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 0 2.5px #fde047,
+      0 18px 36px rgba(15, 118, 110, 0.4),
+      inset 0 0 18px rgba(0, 0, 0, 0.85);
+  }
+  #sb-royal-clock svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  @keyframes sbSpinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes sbSpinRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  .sb-gear-cw {
+    transform-origin: 84px 86px;
+    animation: sbSpinSlow 36s linear infinite;
+  }
+  .sb-gear-ccw {
+    transform-origin: 114px 104px;
+    animation: sbSpinRev 24s linear infinite;
+  }
+  #sb-royal-clock {
+    position: fixed;
+    top: 28px;
+    left: 60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    z-index: 900;
+    background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 75%, #090d16 100%);
+    border: 4px solid #0f766e;
+    box-shadow:
+      0 0 0 2px #facc15,
+      0 14px 30px rgba(15, 23, 42, 0.45),
+      inset 0 0 18px rgba(0, 0, 0, 0.85);
+    user-select: none;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    overflow: hidden;
+  }
+</style>
+
+<div id="sb-royal-clock" title="ساعة سِندباد">
+  <svg viewBox="0 0 200 200" xmlns="http://w3.org">
+    <defs>
+      <linearGradient id="sbGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="50%" stop-color="#eab308"/>
+        <stop offset="100%" stop-color="#a16207"/>
+      </linearGradient>
+      <linearGradient id="sbBezelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="50%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+    </defs>
+
+    <!-- الإطار المعدني الداخلي -->
+    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#sbBezelGrad)" stroke-width="8"/>
+    <circle cx="100" cy="100" r="90" fill="none" stroke="url(#sbGoldGrad)" stroke-width="1.5"/>
+
+    <!-- تروس ميكانيكية زخرفية خفيفة في الخلفية -->
+    <g opacity="0.22" stroke="#eab308" fill="none">
+      <g class="sb-gear-cw">
+        <circle cx="84" cy="86" r="24" stroke-width="3" stroke-dasharray="5 3.5"/>
+        <circle cx="84" cy="86" r="16" stroke-width="1.8"/>
+        <line x1="84" y1="62" x2="84" y2="110" stroke-width="1.5"/>
+        <line x1="60" y1="86" x2="108" y2="86" stroke-width="1.5"/>
+      </g>
+      <g class="sb-gear-ccw">
+        <circle cx="114" cy="104" r="17" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <circle cx="114" cy="104" r="10" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- علامات الدقائق والساعات -->
+    <g id="sb-royal-ticks"></g>
+
+    <!-- الأرقام الرئيسية 12, 3, 6, 9 -->
+    <text x="100" y="39" text-anchor="middle" fill="url(#sbGoldGrad)" font-size="19" font-weight="900" font-family="Tahoma, Arial">12</text>
+    <text x="166" y="106" text-anchor="middle" fill="url(#sbGoldGrad)" font-size="19" font-weight="900" font-family="Tahoma, Arial">3</text>
+    <text x="100" y="176" text-anchor="middle" fill="url(#sbGoldGrad)" font-size="19" font-weight="900" font-family="Tahoma, Arial">6</text>
+    <text x="34" y="106" text-anchor="middle" fill="url(#sbGoldGrad)" font-size="19" font-weight="900" font-family="Tahoma, Arial">9</text>
+
+    <!-- شعار سندباد -->
+    <text x="100" y="64" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="bold" opacity="0.9">سِندباد</text>
+
+    <!-- عقرب الساعات -->
+    <g id="sb-r-hour" transform="rotate(0 100 100)">
+      <polygon points="97,106 103,106 101.8,52 98.2,52" fill="url(#sbGoldGrad)" stroke="#422006" stroke-width="0.6"/>
+      <rect x="99.2" y="58" width="1.6" height="24" rx="1" fill="#fef9c3"/>
+    </g>
+
+    <!-- عقرب الدقائق -->
+    <g id="sb-r-min" transform="rotate(0 100 100)">
+      <polygon points="97.8,108 102.2,108 101.2,32 98.8,32" fill="url(#sbGoldGrad)" stroke="#422006" stroke-width="0.6"/>
+      <rect x="99.3" y="38" width="1.4" height="36" rx="1" fill="#fef9c3"/>
+    </g>
+
+    <!-- عقرب الثواني الفيروزي -->
+    <g id="sb-r-sec" transform="rotate(0 100 100)">
+      <line x1="100" y1="120" x2="100" y2="26" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="100" cy="116" r="2.5" fill="#2dd4bf"/>
+    </g>
+
+    <!-- محور المنتصف الذهبي -->
+    <circle cx="100" cy="100" r="6" fill="url(#sbGoldGrad)" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="2" fill="#0f172a"/>
+  </svg>
+  <div id="sb-royal-date-pill"></div>
+</div>
+
+<script>
+(function() {
+  const clockWrap = document.getElementById('sb-royal-clock');
+  const ticksGroup = document.getElementById('sb-royal-ticks');
+  const hHand = document.getElementById('sb-r-hour');
+  const mHand = document.getElementById('sb-r-min');
+  const sHand = document.getElementById('sb-r-sec');
+  const datePill = document.getElementById('sb-royal-date-pill');
+
+  // رسم 60 شرطة للدقائق وشرطات ذهبية بارزة للساعات
+  for (let i = 0; i < 60; i++) {
+    const angle = i * 6;
+    const isHour = i % 5 === 0;
+    const isMain = i % 15 === 0;
+    if (isMain) continue; // مكان الأرقام 12, 3, 6, 9
+
+    const line = document.createElementNS('http://w3.org', 'line');
+    line.setAttribute('x1', '100');
+    line.setAttribute('y1', isHour ? '16' : '17');
+    line.setAttribute('x2', '100');
+    line.setAttribute('y2', isHour ? '28' : '22');
+    line.setAttribute('stroke', isHour ? '#facc15' : '#94a3b8');
+    line.setAttribute('stroke-width', isHour ? '2.6' : '1');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('transform', `rotate(${angle} 100 100)`);
+    ticksGroup.appendChild(line);
+  }
+
+  function tickRoyalClock() {
+    const now = new Date();
+    const sec = now.getSeconds();
+    const min = now.getMinutes();
+    const hr = now.getHours();
+
+    const secDeg = sec * 6;
+    const minDeg = min * 6 + sec * 0.1;
+    const hrDeg = ((hr % 12) * 30) + (min * 0.5);
+
+    sHand.setAttribute('transform', `rotate(${secDeg} 100 100)`);
+    mHand.setAttribute('transform', `rotate(${minDeg} 100 100)`);
+    hHand.setAttribute('transform', `rotate(${hrDeg} 100 100)`);
+
+    const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const dayName = days[now.getDay()];
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    datePill.textContent = `${dayName} • ${y}/${m}/${d}`;
+
+    // إظهار الساعة في الواجهة الرئيسية فقط
+    const isHome = document.querySelector('.hub-card') !== null;
+    clockWrap.style.display = isHome ? 'block' : 'none';
+  }
+
+  tickRoyalClock();
+  setInterval(tickRoyalClock, 1000);
+})();
+</script>
 
 <body>
 <aside id="nav"></aside>
@@ -2325,8 +2521,8 @@ render();
 // ==========================================
 // المزامنة السحابية الحية وطباعة الباركود QR للزبون
 // ==========================================
-const FIREBASE_DB_URL = "https://tagrba-default-rtdb.europe-west1.firebasedatabase.app";
-const CUSTOMER_PORTAL_URL = "https://alamal1994iq-code.github.io/alhuda";
+const FIREBASE_DB_URL = 'https://tagrba-default-rtdb.europe-west1.firebasedatabase.app';
+const CUSTOMER_PORTAL_URL = 'https://alamal1994iq-code.github.io/alhuda';
 
 function syncCustomersToCloud() {
     if (!navigator.onLine) return;
@@ -3620,7 +3816,7 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = "private_sync_alhuda2027";
+const SYNC_NODE = 'private_sync_alhuda2027';
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
 let lastPushedHash = "";
@@ -5022,6 +5218,139 @@ itemM = function(id) {
     });
     document.addEventListener('mouseleave', () => cur.style.opacity = '0');
     document.addEventListener('mouseenter', () => cur.style.opacity = '1');
+})();
+</script>
+<!-- ========================================== -->
+<!-- نظام النسخة التجريبية والحماية من التلاعب -->
+<!-- ========================================== -->
+<script>
+<!-- ========================================== -->
+<!-- نظام النسخة التجريبية + الكليشة في الواجهة الرئيسية -->
+<!-- ========================================== -->
+<script>
+(function initTrialGuard() {
+    const TRIAL_EXPIRY = '2026-12-20'; // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_DAYS_TOTAL = '1';     // يتم تعديلها تلقائياً من ملف التجهيز
+    const DEV_NAME = "محمد الشمري";
+    const DEV_PHONE = "07838102943";
+
+    if (TRIAL_EXPIRY === "UNLIMITED") return;
+
+    function lockSystemScreen(reasonText) {
+        if (document.getElementById('sb-trial-lock-screen')) return;
+        document.body.insertAdjacentHTML('beforeend', `
+            <div id="sb-trial-lock-screen" style="position:fixed; inset:0; background:radial-gradient(circle at top, #1e293b 0%, #090d16 100%); z-index:2147483647; display:flex; align-items:center; justify-content:center; padding:20px; font-family:Tahoma,Arial,sans-serif; direction:rtl; color:#fff; text-align:center;">
+                <div style="background:#0f172a; border:2px solid #ef4444; border-radius:20px; max-width:440px; width:100%; padding:30px 24px; box-shadow:0 25px 50px rgba(0,0,0,0.85);">
+                    <div style="font-size:54px; margin-bottom:10px;">⏳🔒</div>
+                    <h2 style="color:#facc15; margin:0 0 10px; font-size:22px;">انتهت فترة النسخة التجريبية</h2>
+                    <p style="color:#cbd5e1; font-size:14px; line-height:1.8; margin-bottom:18px;">
+                        ${reasonText}<br>
+                        <b style="color:#5eead4;">ملاحظة:</b> جميع بياناتك وحساباتك محفوظة بأمان تام ولن تضيع عند التفعيل.
+                    </p>
+                    <div style="background:rgba(30,41,59,0.8); border:1px solid #334155; border-radius:14px; padding:15px; margin-bottom:16px;">
+                        <div style="font-size:12px; color:#94a3b8; margin-bottom:4px;">لتفعيل النسخة الدائمة يرجى التواصل مع المبرمج:</div>
+                        <div style="font-size:17px; font-weight:bold; color:#fff; margin-bottom:6px;">${DEV_NAME}</div>
+                        <div dir="ltr" style="display:inline-block; background:#0f766e; color:#fff; padding:6px 18px; border-radius:20px; font-size:16px; font-weight:bold; letter-spacing:1px;">📞 ${DEV_PHONE}</div>
+                    </div>
+                    <button type="button" onclick="location.reload()" style="background:#334155; color:#fff; border:none; padding:10px 20px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:bold;">🔄 تحديث الحالة بعد التفعيل</button>
+                </div>
+            </div>
+        `);
+    }
+
+    function injectHomeTrialCard(daysLeft, hoursLeft) {
+        if (localStorage.getItem('sb_license_activated') === 'true') return;
+        const hubHeader = document.querySelector('.hub-header');
+        if (!hubHeader || document.getElementById('sb-home-trial-card')) return;
+
+        const isUrgent = daysLeft <= 2;
+        const borderCol = isUrgent ? '#ef4444' : '#f59e0b';
+        const bgGrad = isUrgent
+            ? 'linear-gradient(135deg, rgba(127, 29, 29, 0.85), rgba(15, 23, 42, 0.92))'
+            : 'linear-gradient(135deg, rgba(120, 53, 15, 0.85), rgba(15, 23, 42, 0.92))';
+
+        const totalTxt = (TRIAL_DAYS_TOTAL && TRIAL_DAYS_TOTAL !== "0") ? `المدة المخصصة: <b>${TRIAL_DAYS_TOTAL} أيام</b> | ` : '';
+        const remTxt = daysLeft > 1
+            ? `متبقي لك <b>${daysLeft}</b> أيام`
+            : (daysLeft === 1 ? `متبقي <b>يوم واحد</b> و <b>${hoursLeft}</b> ساعة` : `تنتهي اليوم خلال <b>${hoursLeft}</b> ساعة`);
+
+        const cardHtml = `
+            <div id="sb-home-trial-card" style="width:100%; max-width:960px; background:${bgGrad}; border:1.5px solid ${borderCol}; border-radius:16px; padding:14px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; box-shadow:0 10px 25px rgba(0,0,0,0.35); color:#fff;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="font-size:32px; background:rgba(250,204,21,0.15); border:1px solid rgba(250,204,21,0.4); width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center;">⏳</div>
+                    <div style="line-height:1.7;">
+                        <div style="font-size:15.5px; font-weight:bold; color:#facc15;">⚠️ تنبيه: هذه نسخة تجريبية للتقييم والمعاينة</div>
+                        <div style="font-size:13px; color:#f8fafc;">
+                            ${totalTxt}الحالة: <span style="background:rgba(255,255,255,0.14); padding:2px 10px; border-radius:12px; color:#fde047;">${remTxt}</span> — تنتهي بتاريخ: <b dir="ltr" style="color:#5eead4;">${TRIAL_EXPIRY}</b>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:center; background:rgba(15,23,42,0.75); border:1px solid rgba(94,234,212,0.35); padding:8px 16px; border-radius:12px;">
+                    <div style="font-size:11.5px; color:#cbd5e1;">لشراء وتفعيل النسخة الدائمة:</div>
+                    <div dir="ltr" style="font-size:14.5px; font-weight:bold; color:#5eead4; margin-top:2px;">📞 ${DEV_PHONE}</div>
+                </div>
+            </div>
+        `;
+        hubHeader.insertAdjacentHTML('afterend', cardHtml);
+    }
+
+    function verifyTrialStatus() {
+        if (localStorage.getItem('sb_license_activated') === 'true') return;
+
+        const nowMs = Date.now();
+        const maxSeenMs = Number(localStorage.getItem('sb_max_seen_ts') || 0);
+        if (maxSeenMs > 0 && nowMs < (maxSeenMs - 3600000)) {
+            lockSystemScreen('تم اكتشاف تغيير غير صالح في تاريخ أو ساعة الحاسبة لإطالة الفترة التجريبية.');
+            return;
+        }
+        if (nowMs > maxSeenMs) {
+            localStorage.setItem('sb_max_seen_ts', String(nowMs));
+        }
+
+        const expEnd = new Date(TRIAL_EXPIRY + 'T23:59:59').getTime();
+        const diffMs = expEnd - nowMs;
+
+        if (diffMs <= 0) {
+            lockSystemScreen('نشكرك لتجربة نظام سِندباد. لقد انتهت المدة التجريبية المخصصة لك (' + TRIAL_EXPIRY + ').');
+            return;
+        }
+
+        const daysLeft = Math.floor(diffMs / 86400000);
+        const hoursLeft = Math.max(1, Math.floor((diffMs % 86400000) / 3600000));
+        injectHomeTrialCard(daysLeft, hoursLeft);
+    }
+
+    // مراقب تلقائي لإعادة إظهار الكليشة في الواجهة الرئيسية كلما رجع التاجر إليها
+    new MutationObserver(() => {
+        if (localStorage.getItem('sb_license_activated') === 'true') return;
+        const expEnd = new Date(TRIAL_EXPIRY + 'T23:59:59').getTime();
+        const diffMs = expEnd - Date.now();
+        if (diffMs > 0) {
+            const daysLeft = Math.floor(diffMs / 86400000);
+            const hoursLeft = Math.max(1, Math.floor((diffMs % 86400000) / 3600000));
+            injectHomeTrialCard(daysLeft, hoursLeft);
+        }
+    }).observe(document.body, { childList: true, subtree: true });
+
+    if (navigator.onLine && typeof FIREBASE_DB_URL !== 'undefined') {
+        fetch(FIREBASE_DB_URL + '/license_status.json?t=' + Date.now())
+            .then(r => r.json())
+            .then(lic => {
+                if (lic && lic.active === true) {
+                    localStorage.setItem('sb_license_activated', 'true');
+                    const c = document.getElementById('sb-home-trial-card');
+                    if (c) c.remove();
+                    const l = document.getElementById('sb-trial-lock-screen');
+                    if (l) l.remove();
+                } else if (lic && lic.blocked === true) {
+                    localStorage.removeItem('sb_license_activated');
+                    lockSystemScreen('تم إيقاف هذه النسخة التجريبية من قبل الإدارة.');
+                }
+            }).catch(() => {});
+    }
+
+    verifyTrialStatus();
+    setInterval(verifyTrialStatus, 10000);
 })();
 </script>
 
