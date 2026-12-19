@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>alhuda</title>
-<meta property="og:title" content="alhuda">
-<meta property="og:description" content="نظام إدارة الأقساط والمبيعات — alhuda">
+<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - alhuda">
+<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — alhuda">
 <meta property="og:image" content="https://alamal1994iq-code.github.io/alhuda/sindbad-logo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -3889,7 +3889,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'alhuda';
+    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - alhuda';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
@@ -4950,7 +4950,7 @@ itemM = function(id) {
                 bar.className = 'top-back-bar';
                 bar.innerHTML = `
                     <button type="button" class="btn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:14px;padding:8px 16px;" onclick="backToHub()">🏠 رجوع للقائمة الرئيسية</button>
-                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'alhuda')}</span>
+                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - alhuda')}</span>
                 `;
                 main.prepend(bar);
             }
