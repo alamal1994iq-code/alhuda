@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصوير ورفع مستمسكات الزبون</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f1f5f9; margin: 0; padding: 15px; color: #1e293b; }
+        .header { background: #1e40af; color: white; padding: 18px; border-radius: 14px; text-align: center; margin-bottom: 15px; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .step-title { font-weight: bold; font-size: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { padding: 12px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .btn-cam { background: #1e40af; color: white; }
+        .btn-gal { background: #e2e8f0; color: #1e293b; }
+        .btn-send { background: #15803d; color: white; width: 100%; font-size: 17px; padding: 16px; border-radius: 12px; margin-top: 10px; }
+        .btn-send:disabled { background: #94a3b8; }
+        .preview { width: 100%; max-height: 160px; object-fit: contain; margin-top: 10px; border-radius: 8px; display: none; border: 2px solid #15803d; }
+        .badge { color: #15803d; font-size: 13px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>📱 رفع مستمسكات الزبون</h2>
+    <p id="custLabel" style="margin:5px 0 0; font-size:14px; opacity:0.9;"></p>
+</div>
+
+<div id="stepsContainer"></div>
+
+<button class="btn btn-send" id="sendBtn" onclick="sendToPC()">🚀 إرسال المستمسكات إلى الحاسبة</button>
+
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getDatabase, ref, set } from "https://gstatic.com";
+
+    const FIREBASE_DB_URL = 'https://tagrba-default-rtdb.europe-west1.firebasedatabase.app';
+
+    const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
+    const db = getDatabase(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session");
+    const customerName = params.get("name") || "زبون";
+    document.getElementById("custLabel").innerText = "الزبون: " + customerName;
+
+    const steps = [
+        { key: "1_وجه_بطاقة_السكن", title: "1. وجه بطاقة السكن", required: true },
+        { key: "2_وجه_البطاقة_الموحدة", title: "2. وجه البطاقة الموحدة", required: true },
+        { key: "3_ظهر_بطاقة_السكن", title: "3. ظهر بطاقة السكن (اقلب البطاقة)", required: true },
+        { key: "4_ظهر_البطاقة_الموحدة", title: "4. ظهر البطاقة الموحدة (اقلب البطاقة)", required: true },
+        { key: "5_وصل_البيع", title: "5. صورة وصل البيع المختوم", required: true },
+        { key: "6_مستمسك_اضافي", title: "6. مستمسك أو ملف إضافي (اختياري)", required: false }
+    ];
+
+    const compressedImages = {};
+    const container = document.getElementById("stepsContainer");
+
+    steps.forEach((step, idx) => {
+        container.innerHTML += `
+            <div class="card">
+                <div class="step-title">
+                    <span>${step.title}</span>
+                    <span class="badge" id="ok-${idx}">✅ جاهز</span>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-cam" onclick="document.getElementById('cam-${idx}').click()">📸 الكاميرا</button>
+                    <button class="btn btn-gal" onclick="document.getElementById('gal-${idx}').click()">🖼️ المعرض</button>
+                </div>
+                <input type="file" id="cam-${idx}" accept="image/*" capture="environment" hidden onchange="processImage(this, ${idx}, '${step.key}')">
+                <input type="file" id="gal-${idx}" accept="image/*" hidden onchange="processImage(this, ${idx}, '${step.key}')">
+                <img id="prev-${idx}" class="preview">
+            </div>
+        `;
+    });
+
+    window.processImage = function(input, idx, key) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxWidth = 1200;
+                const scale = maxWidth / img.width;
+                canvas.width = img.width > maxWidth ? maxWidth : img.width;
+                canvas.height = img.width > maxWidth ? img.height * scale : img.height;
+
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                compressedImages[key] = dataUrl;
+
+                document.getElementById(`prev-${idx}`).src = dataUrl;
+                document.getElementById(`prev-${idx}`).style.display = 'block';
+                document.getElementById(`ok-${idx}`).style.display = 'inline';
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    };
+
+    window.sendToPC = async function() {
+        if (!sessionId) { alert("⚠️ رابط غير صالح، يرجى مسح الباركود من شاشة الحاسبة."); return; }
+
+        for (let i = 0; i < 5; i++) {
+            if (!compressedImages[steps[i].key]) {
+                alert(`⚠️ يرجى تصوير أو اختيار: ${steps[i].title}`);
+                return;
+            }
+        }
+
+        const btn = document.getElementById("sendBtn");
+        btn.disabled = true;
+        btn.innerText = "⏳ جاري الإرسال إلى الحاسبة...";
+
+        try {
+            await set(ref(db, `temp_scans/${sessionId}`), {
+                completed: true,
+                files: compressedImages
+            });
+            document.body.innerHTML = `
+                <div style="text-align:center; padding:50px 20px;">
+                    <div style="font-size:60px;">✅</div>
+                    <h2 style="color:#15803d;">تم إرسال المستمسكات بنجاح!</h2>
+                    <p style="color:#475569;">ظهرت الصور الآن على شاشة الحاسبة وتم حفظها في مجلد الزبون. يمكنك إغلاق هذه الصفحة.</p>
+                </div>
+            `;
+        } catch (err) {
+            alert("❌ حدث خطأ أثناء الإرسال، تأكد من اتصال الإنترنت.");
+            btn.disabled = false;
+            btn.innerText = "🚀 إرسال المستمسكات إلى الحاسبة";
+        }
+    };
+</script>
+</body>
+</html>
