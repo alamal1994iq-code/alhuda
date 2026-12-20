@@ -29,16 +29,10 @@
 
 <div id="stepsContainer"></div>
 
-<button class="btn btn-send" id="sendBtn" onclick="sendToPC()">🚀 إرسال المستمسكات إلى الحاسبة</button>
+<button type="button" class="btn btn-send" id="sendBtn" onclick="sendToPC()">🚀 إرسال المستمسكات إلى الحاسبة</button>
 
-<script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getDatabase, ref, set } from "https://gstatic.com";
-
+<script>
     const FIREBASE_DB_URL = 'https://tagrba-default-rtdb.europe-west1.firebasedatabase.app';
-
-    const app = initializeApp({ databaseURL: FIREBASE_DB_URL });
-    const db = getDatabase(app);
 
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session");
@@ -65,8 +59,8 @@
                     <span class="badge" id="ok-${idx}">✅ جاهز</span>
                 </div>
                 <div class="btn-group">
-                    <button class="btn btn-cam" onclick="document.getElementById('cam-${idx}').click()">📸 الكاميرا</button>
-                    <button class="btn btn-gal" onclick="document.getElementById('gal-${idx}').click()">🖼️ المعرض</button>
+                    <button type="button" class="btn btn-cam" onclick="document.getElementById('cam-${idx}').click()">📸 الكاميرا</button>
+                    <button type="button" class="btn btn-gal" onclick="document.getElementById('gal-${idx}').click()">🖼️ المعرض</button>
                 </div>
                 <input type="file" id="cam-${idx}" accept="image/*" capture="environment" hidden onchange="processImage(this, ${idx}, '${step.key}')">
                 <input type="file" id="gal-${idx}" accept="image/*" hidden onchange="processImage(this, ${idx}, '${step.key}')">
@@ -75,7 +69,7 @@
         `;
     });
 
-    window.processImage = function(input, idx, key) {
+    function processImage(input, idx, key) {
         const file = input.files[0];
         if (!file) return;
 
@@ -84,7 +78,7 @@
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement('canvas');
-                const maxWidth = 1200;
+                const maxWidth = 1100;
                 const scale = maxWidth / img.width;
                 canvas.width = img.width > maxWidth ? maxWidth : img.width;
                 canvas.height = img.width > maxWidth ? img.height * scale : img.height;
@@ -92,7 +86,7 @@
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
                 compressedImages[key] = dataUrl;
 
                 document.getElementById(`prev-${idx}`).src = dataUrl;
@@ -102,10 +96,18 @@
             img.src = e.target.result;
         };
         reader.readAsDataURL(file);
-    };
+    }
 
-    window.sendToPC = async function() {
-        if (!sessionId) { alert("⚠️ رابط غير صالح، يرجى مسح الباركود من شاشة الحاسبة."); return; }
+    async function sendToPC() {
+        if (!sessionId) {
+            alert("⚠️ رابط غير صالح، يرجى مسح الباركود من شاشة الحاسبة.");
+            return;
+        }
+
+        if (!FIREBASE_DB_URL || FIREBASE_DB_URL === "https://firebaseio.com") {
+            alert("⚠️ رابط Firebase غير مثبت في الملف! تأكد من توليد الملف عبر أداة التوليد (.bat).");
+            return;
+        }
 
         for (let i = 0; i < 5; i++) {
             if (!compressedImages[steps[i].key]) {
@@ -119,10 +121,20 @@
         btn.innerText = "⏳ جاري الإرسال إلى الحاسبة...";
 
         try {
-            await set(ref(db, `temp_scans/${sessionId}`), {
-                completed: true,
-                files: compressedImages
+            const cleanDb = FIREBASE_DB_URL.replace(/\/+$/, '');
+            const res = await fetch(`${cleanDb}/temp_scans/${encodeURIComponent(sessionId)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    completed: true,
+                    files: compressedImages
+                })
             });
+
+            if (!res.ok) {
+                throw new Error("HTTP " + res.status);
+            }
+
             document.body.innerHTML = `
                 <div style="text-align:center; padding:50px 20px;">
                     <div style="font-size:60px;">✅</div>
@@ -131,11 +143,11 @@
                 </div>
             `;
         } catch (err) {
-            alert("❌ حدث خطأ أثناء الإرسال، تأكد من اتصال الإنترنت.");
+            alert("❌ فشل الإرسال (" + err.message + ") — تأكد من الإنترنت ونشر قواعد Firebase.");
             btn.disabled = false;
             btn.innerText = "🚀 إرسال المستمسكات إلى الحاسبة";
         }
-    };
+    }
 </script>
 </body>
 </html>
