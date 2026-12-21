@@ -8477,25 +8477,62 @@ const cashLogs = allMoves.slice().reverse().slice(0, 25).map(m => ({
             }
         } else if (cmd.type === 'add_voucher_pro') {
             const amt = Number(cmd.amount) || 0;
-            const fullNote = (cmd.partyName ? `[${cmd.partyName}] ` : '') + (cmd.note || '') + ' (ريموت)';
-            if (S.cash) {
-                S.cash.push({ id: uid(), type: cmd.vType, partyType: cmd.partyType, partyId: cmd.partyId, amount: amt, note: fullNote, date: today() });
-            }
-            if (cmd.partyType === 'supp' && cmd.partyId) {
+            const noteTxt = (cmd.note || '') + ' (ريموت)';
+            const newId = uid();
+
+            if (cmd.partyType === 'cust' && cmd.partyId) {
+                const c = (S.customers || []).find(x => x.id == cmd.partyId);
+                S.custCash = S.custCash || [];
+                S.custCash.push({
+                    id: newId,
+                    custId: Number(cmd.partyId),
+                    cust: c ? c.name : (cmd.partyName || ''),
+                    type: cmd.vType,
+                    amt: amt,
+                    note: noteTxt,
+                    date: today()
+                });
+                if (cmd.print && typeof custCashRcpt === 'function') setTimeout(() => custCashRcpt(newId), 200);
+            } else if (cmd.partyType === 'supp' && cmd.partyId) {
                 const supList = S.suppliers || S.supps || [];
                 const sp = supList.find(x => x.id == cmd.partyId);
-                if (sp) {
-                    if (typeof sp.bal === 'number') sp.bal += (cmd.vType === 'out' ? -amt : amt);
-                    if (Array.isArray(sp.txs)) sp.txs.push({ id: uid(), type: cmd.vType, amount: amt, note: cmd.note || 'سند من الهاتف', date: today() });
+                const agList = S.agents || [];
+                const agObj = agList.find(x => x.id == cmd.partyId);
+
+                if (agObj) {
+                    S.agents.push({
+                        id: newId,
+                        ag: agObj.ag || agObj.name || cmd.partyName,
+                        code: agObj.code || '',
+                        type: cmd.vType,
+                        amt: amt,
+                        note: noteTxt,
+                        date: today()
+                    });
+                } else {
+                    S.supPays = S.supPays || [];
+                    S.supPays.push({
+                        id: newId,
+                        supId: Number(cmd.partyId),
+                        sup: sp ? sp.name : (cmd.partyName || ''),
+                        type: cmd.vType,
+                        amt: amt,
+                        note: noteTxt,
+                        date: today()
+                    });
                 }
-            } else if (cmd.partyType === 'cust' && cmd.partyId) {
-                const c = (S.customers || []).find(x => x.id == cmd.partyId);
-                if (c && Array.isArray(c.txs)) {
-                    c.txs.push({ id: uid(), type: cmd.vType, amount: amt, note: cmd.note || 'سند من الهاتف', date: today() });
+            } else {
+                // صندوق عام (مصروفات أو إيرادات عامة)
+                if (cmd.vType === 'out') {
+                    S.exps = S.exps || [];
+                    S.exps.push({ id: newId, name: noteTxt, amt: amt, date: today() });
+                } else {
+                    S.custCash = S.custCash || [];
+                    S.custCash.push({ id: newId, custId: 0, cust: 'إيراد عام', type: 'in', amt: amt, note: noteTxt, date: today() });
                 }
             }
             save(); render();
-            toast(`📱 تم تثبيت سند ${cmd.vType === 'in' ? 'قبض' : 'صرف'} من الهاتف`);
+            toast(`📱 تم تثبيت سند ${cmd.vType === 'in' ? 'قبض' : 'صرف'} (${fmt(amt)}) من الهاتف`);
         } else if (cmd.type === 'add_cash_sale') {
             let cost = 0;
             if (cmd.itemId) {
