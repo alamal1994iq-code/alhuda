@@ -8328,7 +8328,7 @@ window.openQuickCustomerQRSearchModal = function() {
         return { dbUrl: dbUrl.replace(/\/+$/, ''), hostBase };
     }
 
-    // 4. نافذة عرض باركود التحكم ورمز PIN
+    // 4. نافذة عرض باركود التحكم ورمز PIN (رسم محلي فوري)
     window.openMerchantRemoteModal = function() {
         const { dbUrl, hostBase } = getRemoteUrls();
         if (!dbUrl || dbUrl === 'https://firebaseio.com') {
@@ -8336,16 +8336,13 @@ window.openQuickCustomerQRSearchModal = function() {
             return;
         }
         const fullUrl = `${hostBase}?db=${encodeURIComponent(dbUrl)}&session=${encodeURIComponent(S.remoteCfg.session)}&pin=${encodeURIComponent(S.remoteCfg.pin)}`;
-        const qrApi = `https://qrserver.com{encodeURIComponent(fullUrl)}`;
 
-        pushRemoteSnapshot(); // رفع أحدث بيانات للحاسبة فوراً
+        pushRemoteSnapshot();
 
         modal('📱 باركود تحكم التاجر عن بُعد', `
             <div style="text-align:center; padding:6px;">
                 <p style="font-size:13px; color:#334155; margin:0 0 10px;">امسح الباركود بكاميرا هاتفك للتحكم الكامل بالنظام:</p>
-                <div style="background:#fff; display:inline-block; padding:12px; border-radius:14px; border:2px solid #2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
-                    <img src="${qrApi}" alt="QR Code" style="width:210px; height:210px; display:block;">
-                </div>
+                <div id="merchant-qr-box" style="background:#fff; display:inline-flex; align-items:center; justify-content:center; padding:12px; border-radius:14px; border:2px solid #2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.08); min-width:220px; min-height:220px;"></div>
                 <div style="margin:12px auto; max-width:260px; background:#fef3c7; border:1.5px solid #f59e0b; padding:10px; border-radius:10px;">
                     <div style="font-size:12px; color:#92400e;">رمز الحماية السري (PIN):</div>
                     <div style="font-size:24px; font-weight:bold; letter-spacing:5px; color:#b45309;">${S.remoteCfg.pin}</div>
@@ -8356,6 +8353,17 @@ window.openQuickCustomerQRSearchModal = function() {
                 </div>
             </div>
         `, null, false);
+
+        setTimeout(() => {
+            const box = document.getElementById('merchant-qr-box');
+            if (!box) return;
+            box.innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(box, { text: fullUrl, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+            } else {
+                box.innerHTML = `<img src="https://quickchart.io{encodeURIComponent(fullUrl)}" style="width:200px;height:200px;">`;
+            }
+        }, 50);
     };
 
     // 5. رفع ملخص البيانات الحالي للهاتف (Snapshot)
