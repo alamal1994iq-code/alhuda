@@ -8382,10 +8382,11 @@ window.openQuickCustomerQRSearchModal = function() {
             id: s.id, name: s.name, phone: s.phone || '', bal: s.bal || s.balance || 0
         }));
 
-        const cashBal = typeof calcCashBalance === 'function' ? calcCashBalance() : 0;
-        const cashLogs = (S.cash || []).slice(-25).reverse().map(c => ({
-            type: c.type, amount: c.amount, note: c.note || '', date: c.date || ''
-        }));
+const allMoves = typeof getAllCashMovements === 'function' ? getAllCashMovements() : [];
+const cashBal = allMoves.reduce((acc, m) => acc + (m.kind === 'in' ? Number(m.amount || 0) : -Number(m.amount || 0)), 0);
+const cashLogs = allMoves.slice().reverse().slice(0, 25).map(m => ({
+    type: m.kind, amount: m.amount, note: (m.typeName ? m.typeName + ': ' : '') + (m.desc || m.opTitle || ''), date: (m.displayDate || m.date || '') + (m.time && m.time !== '—' ? ' | ' + m.time : '')
+}));
 
         try {
             await fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/snapshot.json`, {
