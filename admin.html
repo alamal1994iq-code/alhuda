@@ -7700,7 +7700,7 @@ window.openQuickInstallmentPayModal = function() {
                 <td dir="ltr">${esc(x.dueDate || '—')}</td>
                 <td class="red"><b>${fmt(x.remain)}</b></td>
                 <td>
-                    <button type="button" class="btn s o" onclick="closeM(); openPageFromHub('debts');">📒 فتح الآجل</button>
+                    <button type="button" class="btn s o" onclick="closeM(); openPageFromHub('debt');">📒 فتح الآجل</button>
                 </td>
             </tr>
         `).join('') || `<tr><td colspan="6" class="grn" style="text-align:center; padding:14px;">🎉 لا توجد ديون آجل مستحقة اليوم</td></tr>`;
