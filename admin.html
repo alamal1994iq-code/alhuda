@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>almurtadha</title>
-<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - almurtadha">
-<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — almurtadha">
+<title>ali</title>
+<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - ali">
+<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — ali">
 <meta property="og:image" content="https://alamal1994iq-code.github.io/alhuda/sindbad-logo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -403,7 +403,7 @@ return{cashS,instS,debtS,cash:S.capital+cashS+cols-exp-sp-rf+agNet,debts:instDeb
 
 /* ---------- واجهة عامة ---------- */
 function nav(){$('#nav').innerHTML='<h1>نظام الأقساط</h1>'+TABS.map(t=>`<button class="${view==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
-function go(v){if(v=='prof'&&S.profPin&&view!='prof'){dlg('🔒 أدخل رمز قفل صفحة الأرباح',true,()=>{view='prof';q='';render()},S.profPin);return}view=v;q='';render()}
+function go(v){if(v=='prof'&&S.profPin&&view!='prof'){dlg('🔒 أدخل رمز قفل صفحة الأرباح',true,()=>{view='prof';q='';render()},S.profPin);return}if(v=='sales'){sShowAll=false;sFrom=today();sTo=today();}view=v;q='';render()}
 function render(){nav();const f={dash:vDash,cust:vCust,debt:vDebt,inv:vInv,ret:vRet,dmg:vDmg,sales:vSales,prof:vProf,sup:vSup,agents:vAgents,set:vSet}[view];
 $('#main').innerHTML=f();const s=$('#qs');if(s){s.oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();const n=$('#qs');n.focus();n.setSelectionRange(p,p)}}}
 function modal(title,body,sub,wide){const m=$('#m');m.innerHTML=`<div class="box ${wide?'wide':''}"><div class="mh"><b>${title}</b><button class="x" onclick="closeM()">✕</button></div><form id="mf">${body}</form></div>`;m.classList.add('on');
@@ -1481,7 +1481,7 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 
     const w = window.open('', '_blank');
     w.document.write(`
-        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>almurtadha</title>
+        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>ali</title>
         <style>
             body { font-family: Tahoma, Arial, sans-serif; padding: 20px; color: #0f172a; }
             .hdr { text-align: center; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px; }
@@ -1521,11 +1521,11 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 let lastP={h:'',w:true};
 function doPrint(html,size){const w=size=='80';lastP={h:html,w};$('#pa').className=w?'t80':'a4';$('#pa').innerHTML=html;$('#ps').textContent=w?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
 modal('معاينة الطباعة',`<div class="pv" style="border:1px dashed #94a3b8;padding:8px;background:#fff;${w?'max-width:302px;margin:auto;':''}">${html}</div><div style="margin-top:10px;text-align:center"><button type="button" class="btn" onclick="tryPrint()">🖨 طباعة</button><button type="button" class="btn l" onclick="openWin()">فتح في نافذة جديدة</button><button type="button" class="btn o" onclick="dlRcpt()">⬇️ تنزيل كملف</button></div><p class="mu" style="margin-top:10px;font-size:12px;text-align:center">إذا لم تعمل الطباعة هنا فالسبب قيود المعاينة. نزّل الوصل كملف، أو افتح ملف النظام مباشرة في Chrome ثم اطبع.</p>`,null,!w)}
-function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>almurtadha</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
+function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>ali</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();toast('تم التنزيل. افتح الملف واطبعه')}catch(e){toast('التنزيل غير متاح في هذه المعاينة')}}
 function tryPrint(){try{window.print()}catch(e){alert('الطباعة غير متاحة هنا. افتح الملف مباشرة في المتصفح أو استخدم "فتح في نافذة جديدة"')}}
 function openWin(){const w=window.open('','_blank');if(!w){alert('المتصفح منع النافذة المنبثقة. افتح ملف النظام مباشرة في المتصفح للطباعة');return}
-w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>almurtadha</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
+w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>ali</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
 const shopInfo=()=>(S.shopPhone||S.shopAddr)?`<div style="text-align:center">${S.shopPhone?'📞 '+esc(S.shopPhone):''}${S.shopPhone&&S.shopAddr?' — ':''}${S.shopAddr?'📍 '+esc(S.shopAddr):''}</div>`:'';
 const head=t=>`<h3>${esc(S.shop)}</h3>${shopInfo()}<h4>${t}</h4><div style="text-align:center">${new Date().toLocaleString('ar-IQ')}</div><hr>`;
 function rcpt(cid,pid){const c=S.contracts.find(x=>x.id==cid),p=c.payments.find(x=>x.id==pid),s=cs(c);
@@ -1933,13 +1933,77 @@ function delPay(cid,pid){askDel('حذف هذه الدفعة؟',()=>{const c=S.co
 /* ---------- الاجل (البيع بالاجل) ---------- */
 const dc=d=>{const paid=sum(d.payments,p=>p.amount),collected=d.down+paid,remain=d.price-collected;let st='ok',n=null;if(remain<=0)st='done';else if(d.due){n=diffDays(d.due);st=n<0?'late':n<=3?'soon':'ok'}return{paid,collected,remain,st,n}};
 const dBadge=d=>{const x=dc(d);return x.st=='done'?'<span class="bd b-done">مسدد بالكامل</span>':x.st=='late'?`<span class="bd b-late">متأخر ${-x.n} يوم</span>`:x.st=='soon'?`<span class="bd b-soon">${x.n==0?'يستحق اليوم':'بعد '+x.n+' يوم'}</span>`:`<span class="bd b-ok">${x.collected>0?'مسدد جزئياً':'غير مسدد'}</span>`};
-function vDebt(){const L=q.toLowerCase(),ds=S.debts.filter(d=>(cu(d).name+cu(d).phone+d.item).toLowerCase().includes(L)).slice().reverse();
-const T=sum(S.debts,d=>d.price),C=sum(S.debts,d=>dc(d).collected),R=sum(S.debts,d=>Math.max(0,dc(d).remain));
-const st=(l,v,c)=>`<div class="st" style="border-color:${c}"><small>${l}</small><b>${fmt(v)}</b></div>`;
-return`<h2>ديون الزبائن (البيع بالاجل)</h2><div class="bar"><input id="qs" placeholder="🔍 بحث..." value="${esc(q)}"><button class="btn l" onclick="debtRpt()">🖨 كشف الاجل A4</button></div>
-<div class="grid">${st('إجمالي مبيعات الاجل',T,'#7c3aed')}${st('المسدد',C,'var(--gr)')}${st('المتبقي على الزبائن',R,'var(--rd)')}</div>
-<div class="card"><table><tr><th>التاريخ</th><th>الزبون</th><th>الهاتف</th><th>المادة</th><th>المبلغ</th><th>المسدد</th><th>المتبقي</th><th>الاستحقاق</th><th>الحالة</th><th>إجراءات</th></tr>
-${ds.map(d=>{const x=dc(d),u=cu(d);return`<tr><td>${d.date}</td><td><b>${esc(u.name)}</b></td><td>${esc(u.phone)}</td><td>${esc(d.item)}</td><td>${fmt(d.price)}</td><td>${fmt(x.collected)}</td><td class="${x.remain>0?'red':'grn'}">${fmt(x.remain)}</td><td>${d.due||'—'}</td><td>${dBadge(d)}</td><td><button class="btn s l" onclick="dDetM(${d.id})">تفاصيل</button><button class="btn s" onclick="dPayM(${d.id})">تسديد</button><button class="btn s g" onclick="waDebt(${d.id})">واتساب</button><button class="btn s o" onclick="debtM(null,${d.id})">تعديل</button><button class="btn s r" onclick="delDebt(${d.id})">حذف</button></td></tr>`}).join('')||empty(10)}</table></div>`}
+
+const _iso2dmy = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s||'')) ? s.split('-').reverse().join('/') : (s||'');
+const _dmy2iso = s => {
+    const m = String(s||'').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : '';
+};
+function _fmtDmyTyping(el){
+    const d = el.value.replace(/\D/g,'').slice(0,8);
+    el.value = d.length>4 ? `${d.slice(0,2)}/${d.slice(2,4)}/${d.slice(4)}` : (d.length>2 ? `${d.slice(0,2)}/${d.slice(2)}` : d);
+}
+
+let dFrom = today(), dTo = today(), dShowAll = true;
+function applyDebtFilter(){
+    const f = _dmy2iso($('#dFromInp').value);
+    const t = _dmy2iso($('#dToInp').value);
+    if($('#dFromInp').value && !f){ toast('⚠️ صيغة تاريخ (من) غير صحيحة، اكتبها: يوم/شهر/سنة'); return; }
+    if($('#dToInp').value && !t){ toast('⚠️ صيغة تاريخ (إلى) غير صحيحة، اكتبها: يوم/شهر/سنة'); return; }
+    dShowAll = false;
+    dFrom = f;
+    dTo = t;
+    render();
+}
+function resetDebtFilter(){
+    dShowAll = true;
+    dFrom = today();
+    dTo = today();
+    render();
+}
+function matchDebtRow(d){
+    const L = q.toLowerCase();
+    const u = cu(d);
+    const mTxt = !L || (u.name + u.phone + d.item).toLowerCase().includes(L);
+    if(dShowAll) return mTxt;
+    const dt = (d.date || '').slice(0,10);
+    return mTxt && (!dFrom || dt >= dFrom) && (!dTo || dt <= dTo);
+}
+
+function vDebt(){
+    const ds = S.debts.filter(matchDebtRow).slice().reverse();
+    const T = sum(ds, d => d.price), C = sum(ds, d => dc(d).collected), R = sum(ds, d => Math.max(0, dc(d).remain));
+    const st = (l,v,c) => `<div class="st" style="border-color:${c}"><small>${l}</small><b>${fmt(v)}</b></div>`;
+
+    const dateInputBox = (id, isoVal) => `
+        <div style="position:relative; display:inline-flex; align-items:center;">
+            <input type="text" id="${id}Inp" value="${_iso2dmy(isoVal)}" placeholder="dd/mm/yyyy" dir="ltr" maxlength="10"
+                oninput="_fmtDmyTyping(this)"
+                style="width:128px; text-align:center; padding-left:30px; font-weight:bold;">
+            <input type="date" id="${id}Pick" value="${isoVal||''}" tabindex="-1"
+                onchange="document.getElementById('${id}Inp').value=_iso2dmy(this.value)"
+                style="position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; pointer-events:none;">
+            <button type="button" onclick="const p=document.getElementById('${id}Pick'); if(p.showPicker)p.showPicker(); else p.click();"
+                title="اختر من التقويم" style="position:absolute; left:5px; background:none; border:none; cursor:pointer; font-size:15px; padding:0;">📅</button>
+        </div>`;
+
+    return `<h2>ديون الزبائن (البيع بالاجل)</h2>
+    <div class="bar" style="flex-wrap:wrap; gap:6px;">
+        <input id="qs" placeholder="🔍 بحث بالاسم أو الهاتف أو المادة..." value="${esc(q)}" style="flex:1; min-width:160px;">
+        <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <label style="font-size:12px; font-weight:bold;">من:</label>
+            ${dateInputBox('dFrom', dFrom)}
+            <label style="font-size:12px; font-weight:bold;">إلى:</label>
+            ${dateInputBox('dTo', dTo)}
+            <button type="button" class="btn g" onclick="applyDebtFilter()">عرض الكشف</button>
+            ${!dShowAll ? `<button type="button" class="btn s r" onclick="resetDebtFilter()">الكل</button>` : ''}
+        </div>
+        <button type="button" class="btn l" onclick="debtRpt()">🖨 كشف الاجل A4</button>
+    </div>
+    <div class="grid">${st('إجمالي مبيعات الاجل',T,'#7c3aed')}${st('المسدد',C,'var(--gr)')}${st('المتبقي على الزبائن',R,'var(--rd)')}</div>
+    <div class="card"><table><tr><th>التاريخ</th><th>الزبون</th><th>الهاتف</th><th>المادة</th><th>المبلغ</th><th>المسدد</th><th>المتبقي</th><th>الاستحقاق</th><th>الحالة</th><th>إجراءات</th></tr>
+    ${ds.map(d=>{const x=dc(d),u=cu(d);return`<tr><td>${_iso2dmy(d.date)}</td><td><b>${esc(u.name)}</b></td><td>${esc(u.phone)}</td><td>${esc(d.item)}</td><td>${fmt(d.price)}</td><td>${fmt(x.collected)}</td><td class="${x.remain>0?'red':'grn'}">${fmt(x.remain)}</td><td>${d.due?_iso2dmy(d.due):'—'}</td><td>${dBadge(d)}</td><td><button class="btn s l" onclick="dDetM(${d.id})">تفاصيل</button><button class="btn s" onclick="dPayM(${d.id})">تسديد</button><button class="btn s g" onclick="waDebt(${d.id})">واتساب</button><button class="btn s o" onclick="debtM(null,${d.id})">تعديل</button><button class="btn s r" onclick="delDebt(${d.id})">حذف</button></td></tr>`}).join('')||empty(10)}</table></div>`;
+}
 function debtM(cid,id){if(!S.customers.length){toast('أضف زبوناً أولاً بزر "زبون جديد" من صفحة الزبائن');return}
 const c=S.debts.find(x=>x.id==id)||{custId:cid||'',item:'',cost:'',price:'',down:0,date:today(),due:''};
 const co=S.customers.map(x=>`<option value="${x.id}" ${x.id==c.custId?'selected':''}>${esc(x.name)} ${esc(x.phone)}</option>`).join('');
@@ -1971,11 +2035,17 @@ doPrint(`<h2 style="text-align:center">${esc(S.shop)}</h2>${shopInfo()}<h3>كش�
 <table style="width:100%"><tr><td>الزبون: <b>${esc(u.name)}</b></td><td>الهاتف: ${esc(u.phone)}</td><td>العنوان: ${esc(u.addr)}</td></tr><tr><td>الكفيل: ${esc(u.gName)}</td><td>هاتف الكفيل: ${esc(u.gPhone)}</td><td>المادة: ${esc(d.item)}</td></tr><tr><td>تاريخ البيع: ${d.date}</td><td>مبلغ الاجل: ${fmt(d.price)}</td><td>الاستحقاق: ${d.due||'—'}</td></tr></table>
 <h4 style="text-align:right;margin-top:10px">سجل الدفعات</h4><table style="width:100%"><tr><th>التاريخ</th><th>المبلغ</th><th>ملاحظة</th></tr>${d.down>0?`<tr><td>${d.date}</td><td>${fmt(d.down)}</td><td>الواصل عند البيع</td></tr>`:''}${d.payments.map(p=>`<tr><td>${p.date}</td><td>${fmt(p.amount)}</td><td>${esc(p.note)}</td></tr>`).join('')}</table>
 <hr><div style="font-size:15px">إجمالي المسدد: <b>${fmt(x.collected)}</b> — المتبقي: <b>${fmt(x.remain)}</b></div>`,'a4')}
-function debtRpt(){const L=S.debts.filter(d=>dc(d).remain>0).sort((a,b)=>cu(a).name.localeCompare(cu(b).name,'ar')),tot=sum(L,d=>dc(d).remain);
-if(!L.length){toast('لا توجد ديون غير مسددة');return}
-doPrint(`<h2 style="text-align:center">${esc(S.shop)}</h2>${shopInfo()}<h3>كشف ديون الزبائن غير المسددة</h3><div style="text-align:center">تاريخ الطباعة: ${new Date().toLocaleDateString('ar-IQ')}</div><hr>
-<table style="width:100%"><tr><th>#</th><th>الزبون</th><th>الهاتف</th><th>المادة</th><th>تاريخ البيع</th><th>الاستحقاق</th><th>المبلغ</th><th>المسدد</th><th>المتبقي</th></tr>${L.map((d,k)=>{const x=dc(d),u=cu(d);return`<tr><td>${k+1}</td><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(d.item)}</td><td>${d.date}</td><td>${d.due||'—'}</td><td>${fmt(d.price)}</td><td>${fmt(x.collected)}</td><td>${fmt(x.remain)}</td></tr>`}).join('')}
-<tr><th colspan="8">إجمالي الاجل المتبقية</th><th>${fmt(tot)}</th></tr></table>`,'a4')}
+function debtRpt(){
+    const L = S.debts.filter(d => matchDebtRow(d) && dc(d).remain > 0).sort((a,b) => cu(a).name.localeCompare(cu(b).name,'ar'));
+    const tot = sum(L, d => dc(d).remain);
+    if(!L.length){ toast('لا توجد ديون غير مسددة في هذه الفترة'); return; }
+    const periodTxt = dShowAll ? 'كشف شامل لجميع الديون غير المسددة' : `الفترة: من ${_iso2dmy(dFrom)||'البداية'} إلى ${_iso2dmy(dTo)||_iso2dmy(today())}`;
+    doPrint(`<h2 style="text-align:center">${esc(S.shop)}</h2>${shopInfo()}<h3>كشف ديون الزبائن غير المسددة</h3>
+    <div style="text-align:center">${periodTxt} — تاريخ الطباعة: ${_iso2dmy(today())}</div><hr>
+    <table style="width:100%"><tr><th>#</th><th>الزبون</th><th>الهاتف</th><th>المادة</th><th>تاريخ البيع</th><th>الاستحقاق</th><th>المبلغ</th><th>المسدد</th><th>المتبقي</th></tr>
+    ${L.map((d,k)=>{const x=dc(d),u=cu(d);return`<tr><td>${k+1}</td><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(d.item)}</td><td>${_iso2dmy(d.date)}</td><td>${d.due?_iso2dmy(d.due):'—'}</td><td>${fmt(d.price)}</td><td>${fmt(x.collected)}</td><td>${fmt(x.remain)}</td></tr>`}).join('')}
+    <tr><th colspan="8">إجمالي الاجل المتبقية</th><th>${fmt(tot)}</th></tr></table>`,'a4');
+}
 function waDebt(id){const d=S.debts.find(x=>x.id==id),u=cu(d),x=dc(d);let p=String(u.phone||'').replace(/\D/g,'');if(!p){toast('لا يوجد رقم هاتف للزبون');return}
 if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='964'+p.slice(1);else if(!p.startsWith('964'))p='964'+p;
 const t=`السلام عليكم ${u.name}،\nنذكركم بالمبلغ المتبقي عليكم (${esc0(d.item)}): ${fmt(x.remain)}${d.due?'\nتاريخ الاستحقاق: '+d.due:''}.\nشكراً لكم - ${S.shop}`;window.open('https://wa.me/'+p+'?text='+encodeURIComponent(t),'_blank')}
@@ -2052,9 +2122,91 @@ doPrint(`<h2 style="text-align:center">${esc(S.shop)}</h2>${shopInfo()}<h3>كش�
 <table style="width:100%"><tr><th>#</th><th>التاريخ</th><th>المادة</th><th>الكمية</th><th>قيمة الخسارة</th><th>السبب</th><th>ملاحظة</th></tr>${L.map((x,k)=>`<tr><td>${k+1}</td><td>${x.date}</td><td>${esc(x.name)}</td><td>${x.qty}</td><td>${fmt(x.cost)}</td><td>${esc(x.reason)}</td><td>${esc(x.note)}</td></tr>`).join('')}
 <tr><th colspan="4">إجمالي الخسائر</th><th>${fmt(sum(L,x=>x.cost))}</th><th colspan="2"></th></tr></table>`,'a4')}
 /* ---------- المبيعات النقدية ---------- */
-function vSales(){const l=S.sales.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).slice().reverse();
-return`<h2>المبيعات النقدية</h2><div class="bar"><input id="qs" placeholder="🔍 بحث..." value="${esc(q)}"></div><div class="card"><table><tr><th>التاريخ</th><th>المادة</th><th>الكمية</th><th>الإجمالي</th><th>الربح</th><th></th></tr>
-${l.map(s=>`<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td class="grn">${fmt(s.total-s.cost)}</td><td><button class="btn s l" onclick="saleRcpt(${s.id})">وصل</button><button class="btn s o" onclick="saleM(${s.id})">تعديل</button><button class="btn s r" onclick="delSale(${s.id})">حذف</button></td></tr>`).join('')||empty(6)}</table></div>`}
+/* ---------- المبيعات النقدية ---------- */
+let sFrom=today(), sTo=today(), sShowAll=false;
+function applySalesFilter(){
+  sShowAll=false;
+  sFrom=$('#sFrom').value;
+  sTo=$('#sTo').value;
+  render();
+}
+function resetSalesFilter(){
+  sShowAll=true;
+  sFrom='';
+  sTo='';
+  render();
+}
+function matchSale(s){
+  const term=q.toLowerCase().trim();
+  const txt=[s.name, s.customer, s.custName, s.cust, s.client, s.note].filter(Boolean).join(' ').toLowerCase();
+  const d=(s.date||'').slice(0,10);
+  if(sShowAll) return !term||txt.includes(term);
+  return (!term||txt.includes(term)) && (!sFrom||d>=sFrom) && (!sTo||d<=sTo);
+}
+function vSales(){
+  if(!sShowAll && !sFrom && !sTo){ sFrom=today(); sTo=today(); }
+  const l=S.sales.filter(matchSale).slice().reverse();
+  const totSales=l.reduce((a,b)=>a+(Number(b.total)||0),0);
+  const totProfit=l.reduce((a,b)=>a+((Number(b.total)||0)-(Number(b.cost)||0)),0);
+
+  return`<h2>المبيعات النقدية</h2>
+  <div class="bar" style="flex-wrap:wrap;gap:6px">
+    <input id="qs" placeholder="🔍 بحث باسم المادة أو الزبون..." value="${esc(q)}" style="flex:1;min-width:160px">
+    <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+      <label style="font-size:12px">من:</label>
+      <input type="date" id="sFrom" value="${sFrom}" style="width:auto">
+      <label style="font-size:12px">إلى:</label>
+      <input type="date" id="sTo" value="${sTo}" style="width:auto">
+      <button class="btn g" onclick="applySalesFilter()">عرض الكشف</button>
+      ${(!sShowAll&&(sFrom||sTo))?`<button class="btn s r" onclick="resetSalesFilter()" title="عرض الكل">الكل</button>`:''}
+    </div>
+    <button class="btn b" onclick="printSalesReport()">🖨️ طباعة كشف</button>
+  </div>
+  <div style="display:flex;gap:12px;margin:8px 0;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:14px">
+    <span>العمليات: <b>${l.length}</b></span>
+    <span>إجمالي المبيعات: <b style="color:#0284c7">${fmt(totSales)}</b></span>
+    <span>صافي الربح: <b class="grn">${fmt(totProfit)}</b></span>
+  </div>
+  <div class="card"><table><tr><th>التاريخ</th><th>المادة</th><th>الكمية</th><th>الإجمالي</th><th>الربح</th><th></th></tr>
+  ${l.map(s=>`<tr><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td class="grn">${fmt(s.total-s.cost)}</td><td><button class="btn s l" onclick="saleRcpt(${s.id})">وصل</button><button class="btn s o" onclick="saleM(${s.id})">تعديل</button><button class="btn s r" onclick="delSale(${s.id})">حذف</button></td></tr>`).join('')||empty(6)}</table></div>`
+}
+
+function printSalesReport(){
+  const l=S.sales.filter(matchSale).slice().reverse();
+  if(!l.length){toast('لا توجد بيانات للطباعة');return}
+  const totSales=l.reduce((a,b)=>a+(Number(b.total)||0),0);
+  const totProfit=l.reduce((a,b)=>a+((Number(b.total)||0)-(Number(b.cost)||0)),0);
+  const period=(sFrom||sTo)?`الفترة: ${sFrom||'البداية'} إلى ${sTo||today()}`:'كشف شامل لجميع المبيعات';
+const shopName = S.shop || 'نظام سِندباد';
+  
+  const w=window.open('','','width=850,height=700');
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>ali</title>
+  <style>
+    body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#111}
+    .hdr{text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:15px}
+    .hdr h2{margin:0 0 5px}
+    .meta{display:flex;justify-content:space-between;font-size:13px;color:#444;margin-bottom:10px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{border:1px solid #999;padding:7px;text-align:right}
+    th{background:#f1f5f9}
+    .sum{margin-top:15px;display:flex;justify-content:space-around;background:#f8fafc;border:1px solid #999;padding:10px;font-weight:bold;font-size:14px}
+    @media print{@page{margin:10mm}}
+  </style></head><body>
+  <div class="hdr"><h2>${esc(shopName)}</h2><div>كشف المبيعات النقدية</div></div>
+  <div class="meta"><span>${period}${q?` | بحث: "${esc(q)}"`:''}</span><span>تاريخ الطباعة: ${today()}</span></div>
+  <table>
+    <tr><th>#</th><th>التاريخ</th><th>المادة</th><th>الكمية</th><th>الإجمالي</th><th>الربح</th></tr>
+    ${l.map((s,i)=>`<tr><td>${i+1}</td><td>${s.date}</td><td>${esc(s.name)}</td><td>${s.qty}</td><td>${fmt(s.total)}</td><td>${fmt(s.total-s.cost)}</td></tr>`).join('')}
+  </table>
+  <div class="sum">
+    <span>عدد العمليات: ${l.length}</span>
+    <span>إجمالي المبيعات: ${fmt(totSales)}</span>
+    <span>إجمالي الربح: ${fmt(totProfit)}</span>
+  </div>
+  <script>window.onload=()=>{window.print();window.close()}<\/script>
+  </body></html>`);
+  w.document.close();
+}
 function saleM(id){const e=S.sales.find(x=>x.id==id),s=e||{itemId:'',name:'',qty:1,total:'',cost:0,date:today()};
 const opts=S.items.map(i=>`<option value="${i.id}" ${i.id==s.itemId?'selected':''}>${esc(i.name)} (${i.qty})</option>`).join('');
 modal(id?'تعديل عملية بيع':'بيع نقدي',`<div class="f"><div class="w"><label>المادة من المخزن</label><select name="itemId" id="si" onchange="pickSale()"><option value="">— مادة يدوية —</option>${opts}</select></div>${inp('اسم المادة','name',s.name,'text','required id="sn"','w')}${inp('الكمية','qty',s.qty,'number','required id="sq" oninput="pickSale()"')}${inp('سعر الوحدة','unit',e?Math.round(s.total/s.qty*100)/100:'','number','required id="su" oninput="pickSale()"')}${inp('تكلفة الوحدة','ucost',e?Math.round(s.cost/s.qty*100)/100:0,'number','id="uc"')}${inp('التاريخ','date',s.date,'date','required')}<div class="w info" id="tt"></div>${sbtn(id?'حفظ التعديل':'إتمام البيع')}</div>`,o=>{
@@ -2523,22 +2675,26 @@ function verifyUserLogin() {
 }
 
 function applyUserSession() {
+    const overlay = document.getElementById('user-login-overlay');
+    const lbl = document.getElementById('current-user-label');
+    const manageBtn = document.getElementById('manage-users-btn');
+    const restrictStyle = document.getElementById('staff-restrictions-style');
+
     if (!activeUser) {
         populateLoginUsers();
-        document.getElementById('user-login-overlay').style.display = 'flex';
+        if (overlay) overlay.style.display = 'flex';
         return;
     }
-    document.getElementById('user-login-overlay').style.display = 'none';
-    document.getElementById('current-user-label').innerText = activeUser.name;
+    if (overlay) overlay.style.display = 'none';
+    if (lbl) lbl.innerText = activeUser.name;
 
-    const restrictStyle = document.getElementById('staff-restrictions-style');
     if (activeUser.role === 'staff') {
-        document.getElementById('manage-users-btn').style.display = 'none';
-        restrictStyle.innerHTML = `.btn-danger, button[onclick*="del"], button[onclick*="reset"], [data-page*="profit"], button[onclick*="profit"] { display: none !important; }`;
+        if (manageBtn) manageBtn.style.display = 'none';
+        if (restrictStyle) restrictStyle.innerHTML = `.btn-danger, button[onclick*="del"], button[onclick*="reset"], [data-page*="profit"], button[onclick*="profit"] { display: none !important; }`;
         hideProfitElements();
     } else {
-        document.getElementById('manage-users-btn').style.display = 'inline-block';
-        restrictStyle.innerHTML = '';
+        if (manageBtn) manageBtn.style.display = 'inline-block';
+        if (restrictStyle) restrictStyle.innerHTML = '';
         showProfitElements();
     }
 }
@@ -4272,7 +4428,6 @@ debtM = function(cid, id) {
     const existingDebt = S.debts.find(x => x.id == id);
     debtCart = [];
 
-    // إذا كان تعديلاً لدين سابق، نسترجع مواده في السلة
     if (existingDebt) {
         if (Array.isArray(existingDebt.items) && existingDebt.items.length > 0) {
             debtCart = existingDebt.items.map(it => ({ ...it }));
@@ -4313,7 +4468,15 @@ debtM = function(cid, id) {
                         ${opts}
                     </select>
                 </div>
-                <div class="w"><label>اسم المادة المباعة</label><input type="text" id="db-name" placeholder="اكتب اسم المادة..."></div>
+                <div class="w" style="position:relative;">
+                    <label>اسم المادة المباعة (اكتب اسم المادة واضغط Enter لاختيارها فوراً)</label>
+                    <input type="text" id="db-name" autocomplete="off" placeholder="🔍 اكتب أول حرف من اسم المادة ثم Enter..."
+                        oninput="filterDebtItemSuggest(this.value)"
+                        onfocus="filterDebtItemSuggest(this.value)"
+                        onkeydown="handleDebtItemKey(event)"
+                        onblur="setTimeout(()=>{const b=document.getElementById('db-name-suggest');if(b)b.style.display='none'},180)">
+                    <div id="db-name-suggest" style="display:none; position:absolute; top:100%; right:0; left:0; background:#fff; border:2px solid #d97706; border-radius:8px; max-height:190px; overflow-y:auto; z-index:999; box-shadow:0 8px 20px rgba(0,0,0,.15); margin-top:2px;"></div>
+                </div>
                 <div><label>الكمية</label><input type="number" id="db-qty" value="1" min="0.1" step="any"></div>
                 <div><label>سعر بيع الوحدة</label><input type="number" id="db-unit" min="0" placeholder="0"></div>
                 <div class="w"><label>سعر شراء الوحدة (التكلفة)</label><input type="number" id="db-ucost" min="0" value="0"></div>
@@ -4350,7 +4513,6 @@ debtM = function(cid, id) {
             return false;
         }
 
-        // 1. إذا كان تعديلاً، نعيد كميات الفاتورة القديمة للمخزن أولاً
         if (existingDebt) {
             const oldItems = Array.isArray(existingDebt.items) && existingDebt.items.length > 0
                 ? existingDebt.items
@@ -4363,7 +4525,6 @@ debtM = function(cid, id) {
             });
         }
 
-        // 2. التحقق من توفر الكميات وخصمها من المخزن
         for (let item of debtCart) {
             if (item.itemId) {
                 const invIt = S.items.find(x => x.id == item.itemId);
@@ -4412,7 +4573,6 @@ debtM = function(cid, id) {
         save();
         render();
 
-        // 3. إظهار رسالة إتمام البيع بالاجل مع خيارات (طباعة وصل حراري / طباعة A4 / تعديل / إغلاق)
         setTimeout(() => {
             const cust = S.customers.find(c => c.id == debtRecord.custId) || { name: 'زبون' };
             const remainAmt = totalAmount - downPaid;
@@ -4443,6 +4603,69 @@ debtM = function(cid, id) {
     renderDebtCart();
 };
 
+let _debtItemMatches = [];
+let _debtItemIdx = 0;
+
+function drawDebtItemSuggest() {
+    const box = document.getElementById('db-name-suggest');
+    if (!box) return;
+    if (!_debtItemMatches.length) {
+        box.style.display = 'none';
+        return;
+    }
+    box.innerHTML = _debtItemMatches.map((i, idx) => {
+        const active = idx === _debtItemIdx;
+        return `<div onmousedown="event.preventDefault(); selectDebtSuggestItem(${i.id})"
+            style="padding:9px 12px; cursor:pointer; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center; background:${active ? '#fef3c7' : '#fff'}; border-right:${active ? '4px solid #d97706' : 'none'};">
+            <span><b>${esc(i.name)}</b> <small class="mu">(المتوفر: ${i.qty})</small></span>
+            <b style="color:#0f766e;">${fmt(i.price)}</b>
+        </div>`;
+    }).join('');
+    box.style.display = 'block';
+    const actEl = box.children[_debtItemIdx];
+    if (actEl) actEl.scrollIntoView({ block: 'nearest' });
+}
+
+function filterDebtItemSuggest(val) {
+    $('#db-item').value = '';
+    const qStr = (val || '').trim().toLowerCase();
+    _debtItemMatches = (S.items || []).filter(i => !qStr || (i.name || '').toLowerCase().includes(qStr));
+    _debtItemIdx = 0;
+    drawDebtItemSuggest();
+}
+
+function handleDebtItemKey(e) {
+    const box = document.getElementById('db-name-suggest');
+    const isOpen = box && box.style.display === 'block' && _debtItemMatches.length > 0;
+    if (e.key === 'ArrowDown' && isOpen) {
+        e.preventDefault();
+        _debtItemIdx = (_debtItemIdx + 1) % _debtItemMatches.length;
+        drawDebtItemSuggest();
+    } else if (e.key === 'ArrowUp' && isOpen) {
+        e.preventDefault();
+        _debtItemIdx = (_debtItemIdx - 1 + _debtItemMatches.length) % _debtItemMatches.length;
+        drawDebtItemSuggest();
+    } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (isOpen && _debtItemMatches[_debtItemIdx]) {
+            selectDebtSuggestItem(_debtItemMatches[_debtItemIdx].id);
+        } else {
+            $('#db-qty').focus();
+            $('#db-qty').select();
+        }
+    }
+}
+
+function selectDebtSuggestItem(id) {
+    $('#db-item').value = id;
+    pickDebtCartItem();
+    _debtItemMatches = [];
+    const box = document.getElementById('db-name-suggest');
+    if (box) box.style.display = 'none';
+    $('#db-qty').focus();
+    $('#db-qty').select();
+}
+
 function pickDebtCartItem() {
     const it = S.items.find(x => x.id == $('#db-item').value);
     if (it) {
@@ -4460,8 +4683,8 @@ function addToDebtCart() {
     const itemId = $('#db-item').value;
     const name = $('#db-name').value.trim();
     const qty = parseFloat($('#db-qty').value) || 0;
-const unit = n0($('#db-unit').value);
-const ucost = n0($('#db-ucost').value);
+    const unit = n0($('#db-unit').value);
+    const ucost = n0($('#db-ucost').value);
 
     if (!name) { toast('يرجى إدخال اسم المادة'); return; }
     if (qty <= 0 || unit <= 0) { toast('يرجى إدخال الكمية وسعر البيع'); return; }
@@ -4524,7 +4747,6 @@ function updateDebtRemainPreview() {
         $('#db-remain-preview').innerHTML = `المتبقي بذمة الزبون: <b>${fmt(rem)}</b>`;
     }
 }
-
 // ==========================================
 // طباعة وصل دين حراري (80mm) — بدون باركود + كليشة تعهد بالتسديد
 // ==========================================
@@ -4775,7 +4997,7 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = 'private_sync_almurtadha2027';
+const SYNC_NODE = 'private_sync_ali2027';
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
 let lastPushedHash = "";
@@ -4842,7 +5064,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - almurtadha';
+    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - ali';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
@@ -5904,7 +6126,7 @@ itemM = function(id) {
                 bar.className = 'top-back-bar';
                 bar.innerHTML = `
                     <button type="button" class="btn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:14px;padding:8px 16px;" onclick="backToHub()">🏠 رجوع للقائمة الرئيسية</button>
-                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - almurtadha')}</span>
+                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - ali')}</span>
                 `;
                 main.prepend(bar);
             }
@@ -6096,8 +6318,8 @@ itemM = function(id) {
 <!-- ========================================== -->
 <script>
 (function initTrialGuard() {
-    const TRIAL_EXPIRY = '2026-12-23'; // يتم تعديلها تلقائياً من ملف التجهيز
-    const TRIAL_DAYS_TOTAL = '2';     // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_EXPIRY = '2026-12-24'; // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_DAYS_TOTAL = '3';     // يتم تعديلها تلقائياً من ملف التجهيز
     const DEV_NAME = "محمد الشمري";
     const DEV_PHONE = "07838102943";
 
@@ -8070,6 +8292,196 @@ window.openQuickCustomerQRSearchModal = function() {
 
     setTimeout(() => inp.focus(), 50);
 };
+// =========================================================================
+// نظام ريموت تحكم التاجر عبر الباركود (QR Remote Control)
+// =========================================================================
+(function initMerchantRemoteControl() {
+    // 1. توليد أو استرجاع جلسة ورمز PIN خاص بالتاجر
+    if (!S.remoteCfg) {
+        S.remoteCfg = {
+            session: 'rem_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
+            pin: String(Math.floor(1000 + Math.random() * 9000))
+        };
+        save();
+    }
+
+    // 2. إضافة زر "📱 باركود تحكم التاجر" في الصفحة الرئيسية تلقائياً
+    function injectRemoteBtn() {
+        const hub = document.querySelector('.hub-grid, .cards-grid, #hub-cards, .grid');
+        if (!hub || document.getElementById('btn-merchant-remote')) return;
+        const btn = document.createElement('div');
+        btn.id = 'btn-merchant-remote';
+        btn.className = hub.children[0] ? hub.children[0].className : 'card';
+        btn.style.cssText = 'cursor:pointer; border:2px solid #2563eb; background:linear-gradient(135deg,#eff6ff,#dbeafe); text-align:center; padding:14px; border-radius:14px;';
+        btn.innerHTML = `<div style="font-size:28px;">📱</div><div style="font-weight:bold; color:#1e40af; margin-top:4px;">باركود تحكم التاجر</div><small style="color:#475569; font-size:11px;">إدارة المحل من الهاتف</small>`;
+        btn.onclick = openMerchantRemoteModal;
+        hub.appendChild(btn);
+    }
+    new MutationObserver(injectRemoteBtn).observe(document.body, { childList: true, subtree: true });
+    setTimeout(injectRemoteBtn, 300);
+
+    // 3. استخراج رابط Firebase ورابط الاستضافة من إعدادات النظام الحالية
+    function getRemoteUrls() {
+        const dbUrl = (typeof FIREBASE_DB_URL !== 'undefined' && FIREBASE_DB_URL) ? FIREBASE_DB_URL : '';
+        const ghBase = (typeof CUSTOMER_PORTAL_URL !== 'undefined' && CUSTOMER_PORTAL_URL) ? CUSTOMER_PORTAL_URL.replace(/\/+$/, '') : '';
+        const hostBase = ghBase ? `${ghBase}/remote.html` : window.location.href.replace(/[^\/]*$/, 'remote.html');
+        return { dbUrl: dbUrl.replace(/\/+$/, ''), hostBase };
+    }
+
+    // 4. نافذة عرض باركود التحكم ورمز PIN
+    window.openMerchantRemoteModal = function() {
+        const { dbUrl, hostBase } = getRemoteUrls();
+        if (!dbUrl || dbUrl === 'https://firebaseio.com') {
+            toast('⚠️ يرجى ضبط رابط Firebase أولاً من إعدادات المزامنة');
+            return;
+        }
+        const fullUrl = `${hostBase}?db=${encodeURIComponent(dbUrl)}&session=${encodeURIComponent(S.remoteCfg.session)}&pin=${encodeURIComponent(S.remoteCfg.pin)}`;
+        const qrApi = `https://qrserver.com{encodeURIComponent(fullUrl)}`;
+
+        pushRemoteSnapshot(); // رفع أحدث بيانات للحاسبة فوراً
+
+        modal('📱 باركود تحكم التاجر عن بُعد', `
+            <div style="text-align:center; padding:6px;">
+                <p style="font-size:13px; color:#334155; margin:0 0 10px;">امسح الباركود بكاميرا هاتفك للتحكم الكامل بالنظام:</p>
+                <div style="background:#fff; display:inline-block; padding:12px; border-radius:14px; border:2px solid #2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+                    <img src="${qrApi}" alt="QR Code" style="width:210px; height:210px; display:block;">
+                </div>
+                <div style="margin:12px auto; max-width:260px; background:#fef3c7; border:1.5px solid #f59e0b; padding:10px; border-radius:10px;">
+                    <div style="font-size:12px; color:#92400e;">رمز الحماية السري (PIN):</div>
+                    <div style="font-size:24px; font-weight:bold; letter-spacing:5px; color:#b45309;">${S.remoteCfg.pin}</div>
+                </div>
+                <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+                    <button type="button" class="btn o" onclick="S.remoteCfg.pin=String(Math.floor(1000+Math.random()*9000)); save(); openMerchantRemoteModal();">🔄 تغيير رمز PIN</button>
+                    <button type="button" class="btn l" onclick="navigator.clipboard.writeText('${fullUrl}'); toast('تم نسخ الرابط');">📋 نسخ الرابط</button>
+                </div>
+            </div>
+        `, null, false);
+    };
+
+    // 5. رفع ملخص البيانات الحالي للهاتف (Snapshot)
+    async function pushRemoteSnapshot() {
+        const { dbUrl } = getRemoteUrls();
+        if (!dbUrl || dbUrl === 'https://firebaseio.com') return;
+
+        const td = today();
+        const todaySales = sum((S.sales || []).filter(s => (s.date || '').startsWith(td)), s => s.total);
+        let todayInst = 0, lateCount = 0;
+        const plansSnap = (S.plans || []).map(p => {
+            const paid = sum(p.payments || [], x => x.amount);
+            const remain = Math.max(0, (p.total || 0) - (p.down || 0) - paid);
+            (p.payments || []).forEach(x => { if ((x.date || '').startsWith(td)) todayInst += Number(x.amount) || 0; });
+            if (remain > 0 && p.nextDue && p.nextDue < td) lateCount++;
+            const c = S.customers.find(x => x.id == p.custId) || { name: 'زبون', phone: '' };
+            return { id: p.id, custId: p.custId, custName: c.name, custPhone: c.phone, item: p.item, monthly: p.monthly, remain };
+        });
+
+        const debtsSnap = (S.debts || []).map(d => {
+            const paid = sum(d.payments || [], x => x.amount);
+            const remain = Math.max(0, (d.price || 0) - (d.down || 0) - paid);
+            return { id: d.id, custId: d.custId, item: d.item, remain };
+        });
+
+        const cashBal = typeof calcCashBalance === 'function' ? calcCashBalance() : 0;
+
+        try {
+            await fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/snapshot.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    shop: S.shop || 'سِندباد',
+                    cash: cashBal,
+                    todaySales,
+                    todayInst,
+                    lateCount,
+                    customers: (S.customers || []).map(c => ({ id: c.id, name: c.name, phone: c.phone })),
+                    items: (S.items || []).map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, cost: i.cost })),
+                    plans: plansSnap,
+                    debts: debtsSnap
+                })
+            });
+        } catch (e) {}
+    }
+
+    // 6. الاستماع الفوري لأوامر الهاتف وتنفيذها في الحاسبة
+    const processedCmds = new Set();
+    async function pollRemoteCommands() {
+        const { dbUrl } = getRemoteUrls();
+        if (!dbUrl || dbUrl === 'https://firebaseio.com') return;
+        try {
+            const res = await fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/commands.json`);
+            const cmds = await res.json();
+            if (!cmds) return;
+
+            for (const [key, cmd] of Object.entries(cmds)) {
+                if (!cmd || processedCmds.has(key)) continue;
+                processedCmds.add(key);
+
+                // حذف الأمر من السحابة فور استلامه لمنع التكرار
+                fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/commands/${key}.json`, { method: 'DELETE' });
+
+                executeRemoteCommand(cmd);
+            }
+        } catch (e) {}
+    }
+
+    function executeRemoteCommand(cmd) {
+        if (cmd.type === 'pay_installment') {
+            const p = (S.plans || []).find(x => x.id == cmd.planId);
+            if (p) {
+                const payId = uid();
+                p.payments = p.payments || [];
+                p.payments.push({ id: payId, amount: Number(cmd.amount), date: today(), note: cmd.note || 'تسديد عبر ريموت التاجر' });
+                save(); render();
+                toast(`📱 تم تسديد قسط من الهاتف: ${fmt(cmd.amount)}`);
+                if (cmd.print && typeof pRcpt === 'function') setTimeout(() => pRcpt(p.id, payId), 200);
+            }
+        } else if (cmd.type === 'add_cash_sale') {
+            let cost = 0;
+            if (cmd.itemId) {
+                const it = S.items.find(x => x.id == cmd.itemId);
+                if (it) { it.qty -= cmd.qty; cost = Math.round(it.cost * cmd.qty); }
+            }
+            const saleId = uid();
+            S.sales.push({ id: saleId, date: today(), itemId: cmd.itemId || null, name: cmd.name, qty: cmd.qty, total: Math.round(cmd.unit * cmd.qty), cost });
+            save(); render();
+            toast(`📱 بيع نقدي جديد من الهاتف: ${cmd.name}`);
+            if (cmd.print && typeof saleRcpt === 'function') setTimeout(() => saleRcpt(saleId), 200);
+        } else if (cmd.type === 'add_debt_sale') {
+            let cost = 0;
+            if (cmd.itemId) {
+                const it = S.items.find(x => x.id == cmd.itemId);
+                if (it) { it.qty -= cmd.qty; cost = Math.round(it.cost * cmd.qty); }
+            }
+            const debtId = uid();
+            const tot = Math.round(cmd.unit * cmd.qty);
+            S.debts.push({ id: debtId, custId: cmd.custId, item: cmd.name, itemId: cmd.itemId || null, qty: cmd.qty, cost, price: tot, down: cmd.down || 0, date: today(), due: '', payments: [] });
+            save(); render();
+            toast(`📱 بيع بالآجل جديد من الهاتف: ${cmd.name}`);
+            if (cmd.print && typeof debtSaleRcpt80 === 'function') setTimeout(() => debtSaleRcpt80(debtId), 200);
+        } else if (cmd.type === 'add_voucher') {
+            if (S.cash) {
+                S.cash.push({ id: uid(), type: cmd.vType, amount: Number(cmd.amount), note: (cmd.note || '') + ' (ريموت)', date: today() });
+                save(); render();
+                toast(`📱 تم تسجيل سند ${cmd.vType === 'in' ? 'قبض' : 'صرف'} من الهاتف`);
+            }
+        } else if (cmd.type === 'add_customer') {
+            const newId = uid();
+            S.customers.push({ id: newId, name: cmd.name, phone: cmd.phone || '', addr: cmd.addr || '', gName: cmd.gName || '', gPhone: cmd.gPhone || '', docs: cmd.docs || {} });
+            save(); render();
+            toast(`📱 تمت إضافة الزبون (${cmd.name}) ومستمسكاته من الهاتف`);
+        } else if (cmd.type === 'lock_pc') {
+            toast('🔒 تم قفل الشاشة عن بُعد من هاتف التاجر');
+            if (typeof lockApp === 'function') lockApp();
+            else if (typeof logoutUser === 'function') logoutUser();
+        }
+
+        pushRemoteSnapshot();
+    }
+
+    // مزامنة دورية خفيفة كل 4 ثوانٍ
+    setInterval(pollRemoteCommands, 4000);
+    setTimeout(pushRemoteSnapshot, 2000);
+})();
 
 </script>
 
