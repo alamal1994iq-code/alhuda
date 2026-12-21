@@ -8329,6 +8329,7 @@ window.openQuickCustomerQRSearchModal = function() {
     }
 
     // 4. نافذة عرض باركود التحكم ورمز PIN (توليد محلي أوفلاين 100%)
+    // 4. نافذة عرض باركود التحكم ورمز PIN (مطابقة لنظام باركود المستمسكات 100%)
     window.openMerchantRemoteModal = function() {
         const { dbUrl, hostBase } = getRemoteUrls();
         if (!dbUrl || dbUrl === 'https://firebaseio.com') {
@@ -8336,13 +8337,16 @@ window.openQuickCustomerQRSearchModal = function() {
             return;
         }
         const fullUrl = hostBase + '?db=' + encodeURIComponent(dbUrl) + '&session=' + encodeURIComponent(S.remoteCfg.session) + '&pin=' + encodeURIComponent(S.remoteCfg.pin);
+        const qrImgUrl = "https://api." + "qrserver." + "com/v1/create-qr-code/?size=210x210&data=" + encodeURIComponent(fullUrl);
 
         pushRemoteSnapshot();
 
         modal('📱 باركود تحكم التاجر عن بُعد', `
             <div style="text-align:center; padding:6px;">
                 <p style="font-size:13px; color:#334155; margin:0 0 10px;">امسح الباركود بكاميرا هاتفك للتحكم الكامل بالنظام:</p>
-                <div id="merchant-qr-box" style="background:#fff; display:inline-flex; align-items:center; justify-content:center; padding:12px; border-radius:14px; border:2px solid #2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.08); min-width:220px; min-height:220px;"></div>
+                <div style="background:#fff; display:inline-block; padding:12px; border-radius:14px; border:2px solid #2563eb; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+                    <img src="${qrImgUrl}" alt="QR" style="width:205px; height:205px; display:block;">
+                </div>
                 <div style="margin:12px auto; max-width:260px; background:#fef3c7; border:1.5px solid #f59e0b; padding:10px; border-radius:10px;">
                     <div style="font-size:12px; color:#92400e;">رمز الحماية السري (PIN):</div>
                     <div style="font-size:24px; font-weight:bold; letter-spacing:5px; color:#b45309;">${S.remoteCfg.pin}</div>
@@ -8353,21 +8357,7 @@ window.openQuickCustomerQRSearchModal = function() {
                 </div>
             </div>
         `, null, false);
-
-        const renderLocalQR = () => {
-            const box = document.getElementById('merchant-qr-box');
-            if (!box) return;
-            box.innerHTML = '';
-            if (window.QRCode) {
-                new window.QRCode(box, { text: fullUrl, width: 205, height: 205, correctLevel: window.QRCode.CorrectLevel.M });
-            } else {
-                const img = document.createElement('img');
-                img.style.cssText = 'width:205px; height:205px; display:block;';
-                img.src = 'https://qrserver.com' + encodeURIComponent(fullUrl);
-                box.appendChild(img);
-            }
-        };
-
+    };
         if (window.QRCode) {
             setTimeout(renderLocalQR, 40);
         } else {
