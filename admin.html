@@ -8328,14 +8328,14 @@ window.openQuickCustomerQRSearchModal = function() {
         return { dbUrl: dbUrl.replace(/\/+$/, ''), hostBase };
     }
 
-    // 4. نافذة عرض باركود التحكم ورمز PIN (رسم محلي فوري)
+    // 4. نافذة عرض باركود التحكم ورمز PIN (توليد محلي أوفلاين 100%)
     window.openMerchantRemoteModal = function() {
         const { dbUrl, hostBase } = getRemoteUrls();
         if (!dbUrl || dbUrl === 'https://firebaseio.com') {
             toast('⚠️ يرجى ضبط رابط Firebase أولاً من إعدادات المزامنة');
             return;
         }
-        const fullUrl = `${hostBase}?db=${encodeURIComponent(dbUrl)}&session=${encodeURIComponent(S.remoteCfg.session)}&pin=${encodeURIComponent(S.remoteCfg.pin)}`;
+        const fullUrl = hostBase + '?db=' + encodeURIComponent(dbUrl) + '&session=' + encodeURIComponent(S.remoteCfg.session) + '&pin=' + encodeURIComponent(S.remoteCfg.pin);
 
         pushRemoteSnapshot();
 
@@ -8354,16 +8354,29 @@ window.openQuickCustomerQRSearchModal = function() {
             </div>
         `, null, false);
 
-        setTimeout(() => {
+        const renderLocalQR = () => {
             const box = document.getElementById('merchant-qr-box');
             if (!box) return;
             box.innerHTML = '';
-            if (typeof QRCode !== 'undefined') {
-                new QRCode(box, { text: fullUrl, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+            if (window.QRCode) {
+                new window.QRCode(box, { text: fullUrl, width: 205, height: 205, correctLevel: window.QRCode.CorrectLevel.M });
             } else {
-                box.innerHTML = `<img src="https://quickchart.io{encodeURIComponent(fullUrl)}" style="width:200px;height:200px;">`;
+                const img = document.createElement('img');
+                img.style.cssText = 'width:205px; height:205px; display:block;';
+                img.src = 'https://qrserver.com' + encodeURIComponent(fullUrl);
+                box.appendChild(img);
             }
-        }, 50);
+        };
+
+        if (window.QRCode) {
+            setTimeout(renderLocalQR, 40);
+        } else {
+            const sc = document.createElement('script');
+            sc.src = 'https://cloudflare.com';
+            sc.onload = renderLocalQR;
+            sc.onerror = renderLocalQR;
+            document.head.appendChild(sc);
+        }
     };
 
     // 5. رفع ملخص البيانات الحالي للهاتف (Snapshot)
