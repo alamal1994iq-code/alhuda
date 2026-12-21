@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>muhammed</title>
-<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - muhammed">
-<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — muhammed">
+<title>muhh</title>
+<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - muhh">
+<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — muhh">
 <meta property="og:image" content="https://alamal1994iq-code.github.io/alhuda/sindbad-logo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -642,26 +642,34 @@ function agentQuickTxM() {
             toast(`✅ تم تسجيل (${tTxt}) للمورد ${s.name}`);
         } else if (cat === 'cust') {
             const c = found.raw;
-            const txId = uid();
-            c.cashTxs = c.cashTxs || [];
-            if (txType === 'in') {
-                let left = amt;
-                (S.contracts || []).filter(x => x.custId == c.id && cs(x).remain > 0).forEach(k => {
-                    if (left <= 0) return;
-                    const payPart = Math.min(left, cs(k).remain);
-                    k.payments.push({ id: txId, amount: payPart, date: o.date, note: note || 'سند قبض' });
-                    left -= payPart;
-                });
-                const isLinkedSale = left > 0;
-                if (isLinkedSale) {
-                    S.sales.push({ id: txId, custId: c.id, custTxId: txId, date: o.date, custName: c.name, custPhone: c.phone || '', name: `سند قبض: ${c.name}` + (note ? ` (${note})` : ''), qty: 1, total: left, cost: left });
-                }
-                c.cashTxs.push({ id: txId, type: txType, amount: amt, date: o.date, note, linkedSale: isLinkedSale });
-            } else {
-                c.cashTxs.push({ id: txId, type: txType, amount: amt, date: o.date, note, linkedExp: true });
-                S.expenses.push({ id: txId, custId: c.id, custTxId: txId, cat: 'سند صرف لزبون', amount: amt, date: o.date, note: `صرف للزبون: ${c.name}` + (note ? ` - ${note}` : '') });
+            const openDebts = (S.debts || []).filter(x => x.custId == c.id && dc(x).remain > 0);
+            const totalDebtRem = sum(openDebts, x => dc(x).remain);
+            const hasInst = (S.contracts || []).some(x => x.custId == c.id && cs(x).remain > 0);
+
+            if (totalDebtRem <= 0) {
+                toast(hasInst
+                    ? '⚠️ حساب الآجل للزبون متصفّر! يرجى تسديد القسط من صفحة (💵 تسديد قسط).'
+                    : '⚠️ حساب الآجل لهذا الزبون متصفّر (0 د.ع) ولا يوجد عليه دين آجل!');
+                return false;
             }
-            toast(`✅ تم تسجيل (${tTxt}) للزبون ${c.name} وربطه بالصندوق`);
+            if (txType === 'out') {
+                toast('⚠️ لا يمكن عمل سند صرف للزبون من هنا! هذه الصفحة لتسديد ديون الآجل فقط.');
+                return false;
+            }
+            if (amt > totalDebtRem) {
+                toast(`⚠️ المبلغ المدخل (${fmt(amt)}) أكبر من دين الآجل المتبقي على الزبون (${fmt(totalDebtRem)})!`);
+                return false;
+            }
+
+            const txId = uid();
+            let left = amt;
+            openDebts.forEach(d => {
+                if (left <= 0) return;
+                const payPart = Math.min(left, dc(d).remain);
+                d.payments.push({ id: txId, amount: payPart, date: o.date, note: note || 'سند قبض (تسديد آجل)' });
+                left -= payPart;
+            });
+            toast(`✅ تم قبض ${fmt(amt)} وتصفير/تنزيل حساب الآجل للزبون: ${c.name}`);
         }
 
 assignAllCustomVNos(); save(); render();
@@ -1481,7 +1489,7 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 
     const w = window.open('', '_blank');
     w.document.write(`
-        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>muhammed</title>
+        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>muhh</title>
         <style>
             body { font-family: Tahoma, Arial, sans-serif; padding: 20px; color: #0f172a; }
             .hdr { text-align: center; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px; }
@@ -1521,11 +1529,11 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 let lastP={h:'',w:true};
 function doPrint(html,size){const w=size=='80';lastP={h:html,w};$('#pa').className=w?'t80':'a4';$('#pa').innerHTML=html;$('#ps').textContent=w?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
 modal('معاينة الطباعة',`<div class="pv" style="border:1px dashed #94a3b8;padding:8px;background:#fff;${w?'max-width:302px;margin:auto;':''}">${html}</div><div style="margin-top:10px;text-align:center"><button type="button" class="btn" onclick="tryPrint()">🖨 طباعة</button><button type="button" class="btn l" onclick="openWin()">فتح في نافذة جديدة</button><button type="button" class="btn o" onclick="dlRcpt()">⬇️ تنزيل كملف</button></div><p class="mu" style="margin-top:10px;font-size:12px;text-align:center">إذا لم تعمل الطباعة هنا فالسبب قيود المعاينة. نزّل الوصل كملف، أو افتح ملف النظام مباشرة في Chrome ثم اطبع.</p>`,null,!w)}
-function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhammed</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
+function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhh</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();toast('تم التنزيل. افتح الملف واطبعه')}catch(e){toast('التنزيل غير متاح في هذه المعاينة')}}
 function tryPrint(){try{window.print()}catch(e){alert('الطباعة غير متاحة هنا. افتح الملف مباشرة في المتصفح أو استخدم "فتح في نافذة جديدة"')}}
 function openWin(){const w=window.open('','_blank');if(!w){alert('المتصفح منع النافذة المنبثقة. افتح ملف النظام مباشرة في المتصفح للطباعة');return}
-w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhammed</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
+w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhh</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
 const shopInfo=()=>(S.shopPhone||S.shopAddr)?`<div style="text-align:center">${S.shopPhone?'📞 '+esc(S.shopPhone):''}${S.shopPhone&&S.shopAddr?' — ':''}${S.shopAddr?'📍 '+esc(S.shopAddr):''}</div>`:'';
 const head=t=>`<h3>${esc(S.shop)}</h3>${shopInfo()}<h4>${t}</h4><div style="text-align:center">${new Date().toLocaleString('ar-IQ')}</div><hr>`;
 function rcpt(cid,pid){const c=S.contracts.find(x=>x.id==cid),p=c.payments.find(x=>x.id==pid),s=cs(c);
@@ -2180,7 +2188,7 @@ function printSalesReport(){
 const shopName = S.shop || 'نظام سِندباد';
   
   const w=window.open('','','width=850,height=700');
-  w.document.write(`<html dir="rtl" lang="ar"><head><title>muhammed</title>
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>muhh</title>
   <style>
     body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#111}
     .hdr{text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:15px}
@@ -4997,7 +5005,7 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = 'private_sync_muh2027';
+const SYNC_NODE = 'private_sync_muhh2027';
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
 let lastPushedHash = "";
@@ -5064,7 +5072,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - muhammed';
+    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - muhh';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
@@ -6126,7 +6134,7 @@ itemM = function(id) {
                 bar.className = 'top-back-bar';
                 bar.innerHTML = `
                     <button type="button" class="btn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:14px;padding:8px 16px;" onclick="backToHub()">🏠 رجوع للقائمة الرئيسية</button>
-                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - muhammed')}</span>
+                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - muhh')}</span>
                 `;
                 main.prepend(bar);
             }
@@ -6318,8 +6326,8 @@ itemM = function(id) {
 <!-- ========================================== -->
 <script>
 (function initTrialGuard() {
-    const TRIAL_EXPIRY = '2026-12-23'; // يتم تعديلها تلقائياً من ملف التجهيز
-    const TRIAL_DAYS_TOTAL = '2';     // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_EXPIRY = '2026-12-22'; // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_DAYS_TOTAL = '1';     // يتم تعديلها تلقائياً من ملف التجهيز
     const DEV_NAME = "محمد الشمري";
     const DEV_PHONE = "07838102943";
 
@@ -8494,34 +8502,30 @@ window.openQuickCustomerQRSearchModal = function() {
             if (cmd.partyType === 'cust' && rawPartyId) {
                 const c = S.customers.find(x => String(x.id) === rawPartyId);
                 if (c) {
-                    const txId = uid();
-                    c.cashTxs = c.cashTxs || [];
-                    if (txType === 'in') {
-                        let left = amt;
-                        // تسديد الأقساط المفتوحة للزبون أولاً
-                        (S.contracts || []).filter(x => x.custId == c.id && cs(x).remain > 0).forEach(k => {
-                            if (left <= 0) return;
-                            const payPart = Math.min(left, cs(k).remain);
-                            k.payments.push({ id: txId, amount: payPart, date: today(), note: note || 'سند قبض (ريموت)' });
-                            left -= payPart;
-                        });
-                        // تسديد الديون الآجلة المفتوحة ثانياً
-                        (S.debts || []).filter(x => x.custId == c.id && dc(x).remain > 0).forEach(d => {
-                            if (left <= 0) return;
-                            const payPart = Math.min(left, dc(d).remain);
-                            d.payments.push({ id: txId, amount: payPart, date: today(), note: note || 'سند قبض (ريموت)' });
-                            left -= payPart;
-                        });
-                        const isLinkedSale = left > 0;
-                        if (isLinkedSale) {
-                            S.sales.push({ id: txId, custId: c.id, custTxId: txId, date: today(), custName: c.name, custPhone: c.phone || '', name: `سند قبض: ${c.name}` + (note ? ` (${note})` : ''), qty: 1, total: left, cost: left });
-                        }
-                        c.cashTxs.push({ id: txId, type: 'in', amount: amt, date: today(), note: note || 'سند قبض (ريموت)', linkedSale: isLinkedSale });
-                    } else {
-                        c.cashTxs.push({ id: txId, type: 'out', amount: amt, date: today(), note: note || 'سند صرف (ريموت)', linkedExp: true });
-                        S.expenses.push({ id: txId, custId: c.id, custTxId: txId, cat: 'سند صرف لزبون', amount: amt, date: today(), note: `صرف للزبون: ${c.name}` + (note ? ` - ${note}` : '') });
+                    const openDebts = (S.debts || []).filter(x => x.custId == c.id && dc(x).remain > 0);
+                    const totalDebtRem = sum(openDebts, x => dc(x).remain);
+                    const hasInst = (S.contracts || []).some(x => x.custId == c.id && cs(x).remain > 0);
+
+                    if (totalDebtRem <= 0 || txType === 'out') {
+                        toast(hasInst
+                            ? `⚠️ (${c.name}): حساب الآجل متصفّر! يرجى تسديد القسط من صفحة (💵 تسديد قسط).`
+                            : `⚠️ (${c.name}): حساب الآجل متصفّر (0 د.ع) ولا يُسمح بالقبض أو الصرف هنا!`);
+                        return;
                     }
-                    toast(`📱 تم تثبيت سند ${txType === 'in' ? 'قبض' : 'صرف'} (${fmt(amt)}) للزبون: ${c.name}`);
+                    if (amt > totalDebtRem) {
+                        toast(`⚠️ (${c.name}): المبلغ (${fmt(amt)}) أكبر من دين الآجل المتبقي (${fmt(totalDebtRem)})!`);
+                        return;
+                    }
+
+                    const txId = uid();
+                    let left = amt;
+                    openDebts.forEach(d => {
+                        if (left <= 0) return;
+                        const payPart = Math.min(left, dc(d).remain);
+                        d.payments.push({ id: txId, amount: payPart, date: today(), note: note || 'سند قبض آجل (ريموت)' });
+                        left -= payPart;
+                    });
+                    toast(`📱 تم قبض ${fmt(amt)} من حساب الآجل للزبون: ${c.name}`);
                 }
             } else if (cmd.partyType === 'supp' && rawPartyId) {
                 if (rawPartyId.startsWith('ag_')) {
