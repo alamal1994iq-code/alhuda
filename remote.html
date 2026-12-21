@@ -3,36 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ريموت تحكم التاجر - سِندباد</title>
+    <title>ريموت تحكم التاجر المتكامل - سِندباد</title>
     <style>
-        :root { --p: #1e40af; --g: #15803d; --o: #d97706; --r: #dc2626; --bg: #f1f5f9; }
+        :root { --p: #1e40af; --g: #15803d; --o: #d97706; --r: #dc2626; --v: #7c3aed; --bg: #f1f5f9; }
         * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-        body { margin: 0; background: var(--bg); color: #1e293b; padding-bottom: 30px; }
-        .hdr { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 16px; text-align: center; border-radius: 0 0 18px 18px; box-shadow: 0 4px 12px rgba(30,58,138,0.2); }
-        .hdr h2 { margin: 0; font-size: 18px; }
+        body { margin: 0; background: var(--bg); color: #1e293b; padding-bottom: 40px; }
+        .hdr { background: linear-gradient(135deg, #0f172a, #1e40af); color: #fff; padding: 15px; text-align: center; border-radius: 0 0 18px 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.25); }
+        .hdr h2 { margin: 0; font-size: 17px; }
         .hdr small { opacity: 0.85; font-size: 12px; }
-        .wrap { padding: 12px; max-width: 520px; margin: auto; }
+        .wrap { padding: 12px; max-width: 550px; margin: auto; }
         .card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
         .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; text-align: center; }
-        .stat small { display: block; color: #64748b; font-size: 11px; margin-bottom: 4px; }
-        .stat b { font-size: 15px; color: #0f172a; }
-        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .mbtn { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 10px; text-align: center; font-weight: bold; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
-        .mbtn span.ico { font-size: 26px; }
+        .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px; text-align: center; }
+        .stat small { display: block; color: #64748b; font-size: 11px; margin-bottom: 3px; }
+        .stat b { font-size: 14px; color: #0f172a; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .mbtn { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 13px 8px; text-align: center; font-weight: bold; font-size: 12.5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: 0.15s; }
+        .mbtn:active { transform: scale(0.97); }
+        .mbtn span.ico { font-size: 24px; }
+        .mbtn.highlight { border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6; }
         .mbtn.danger { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
         label { display: block; font-size: 12px; font-weight: bold; margin: 8px 0 4px; color: #334155; }
-        input, select, textarea { width: 100%; padding: 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #fff; }
         input:focus, select:focus { border-color: var(--p); outline: none; }
-        .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; color: #fff; background: var(--p); cursor: pointer; margin-top: 10px; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; color: #fff; background: var(--p); cursor: pointer; margin-top: 10px; }
         .btn.g { background: var(--g); }
         .btn.o { background: var(--o); }
+        .btn.v { background: var(--v); }
         .btn.r { background: var(--r); }
         .back-btn { background: #e2e8f0; color: #1e293b; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; margin-bottom: 10px; cursor: pointer; }
         .row-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; background: #f8fafc; }
         .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .b-red { background: #fee2e2; color: #b91c1c; }
         .b-grn { background: #dcfce7; color: #15803d; }
+        .b-org { background: #fef3c7; color: #b45309; }
+        .calc-box { background: #f5f3ff; border: 1.5px solid #ddd6fe; border-radius: 10px; padding: 10px; margin-top: 10px; text-align: center; font-size: 13px; color: #4c1d95; }
         #lockScreen { position: fixed; inset: 0; background: #0f172a; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 9999; text-align: center; }
         .pin-inp { max-width: 220px; text-align: center; font-size: 24px; letter-spacing: 6px; margin: 15px 0; }
         .chk-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: bold; }
@@ -72,21 +77,68 @@
         </div>
 
         <div class="menu-grid">
+            <div class="mbtn highlight" onclick="openTab('tabNewPlan')"><span class="ico">📅</span><span>بيع مادة بالقسط (عقد جديد)</span></div>
             <div class="mbtn" onclick="openTab('tabInst')"><span class="ico">💵</span><span>تسديد قسط سريع</span></div>
+            <div class="mbtn" onclick="openTab('tabDebtPay')"><span class="ico">💰</span><span>تسديد دين آجل (الدفتر)</span></div>
+            <div class="mbtn" onclick="openTab('tabVoucher')"><span class="ico">📒</span><span>سند قبض / صرف (زبون/مورد)</span></div>
             <div class="mbtn" onclick="openTab('tabSale')"><span class="ico">🛒</span><span>بيع نقدي / آجل</span></div>
-            <div class="mbtn" onclick="openTab('tabVoucher')"><span class="ico">📒</span><span>سند قبض / صرف</span></div>
+            <div class="mbtn" onclick="openTab('tabPurchase')"><span class="ico">🚚</span><span>شراء بضاعة من مورد</span></div>
+            <div class="mbtn" onclick="openTab('tabStock')"><span class="ico">📦</span><span>إضافة / تعديل مادة بالمخزن</span></div>
             <div class="mbtn" onclick="openTab('tabCust')"><span class="ico">👤</span><span>إضافة زبون + مستمسكات</span></div>
-            <div class="mbtn" onclick="openTab('tabQuery')"><span class="ico">🔍</span><span>كشف زبون / جرد مخزن</span></div>
+            <div class="mbtn" onclick="openTab('tabLate')"><span class="ico">⏰</span><span>المتأخرون + تذكير واتساب</span></div>
+            <div class="mbtn" onclick="openTab('tabQuery')"><span class="ico">🔍</span><span>كشوفات / جرد / حركات الصندوق</span></div>
+            <div class="mbtn" onclick="sendCloudBackup()"><span class="ico">☁️</span><span>نسخ احتياطي للحاسبة</span></div>
             <div class="mbtn danger" onclick="sendLockPC()"><span class="ico">🔒</span><span>قفل شاشة الحاسبة</span></div>
         </div>
     </div>
 
+    <!-- 0. بيع مادة بالقسط (عقد تقسيط جديد) -->
+    <div id="tabNewPlan" style="display:none;">
+        <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
+        <div class="card">
+            <h3 style="margin:0 0 10px; color:#5b21b6;">📅 بيع مادة بالتقسيط (عقد جديد)</h3>
+            <label>اختر الزبون *</label>
+            <input type="text" id="plCustSearch" placeholder="🔍 ابحث باسم الزبون..." oninput="filterPlanCusts()">
+            <select id="plCustId" style="margin-top:6px;"></select>
+
+            <label>اختر المادة من المخزن (اختياري - يخصم الكمية)</label>
+            <select id="plItemSelect" onchange="pickPlanItem()">
+                <option value="">— مادة يدوية —</option>
+            </select>
+
+            <label>اسم المادة / الجهاز *</label>
+            <input type="text" id="plItemName" placeholder="اكتب اسم المادة...">
+
+            <div class="grid2">
+                <div><label>الكمية</label><input type="number" id="plQty" value="1" step="any" oninput="calcPlanPreview()"></div>
+                <div><label>التكلفة (سعر الشراء)</label><input type="number" id="plCost" inputmode="numeric" value="0"></div>
+            </div>
+
+            <div class="grid2">
+                <div><label>السعر الكلي بالتقسيط *</label><input type="number" id="plTotal" inputmode="numeric" oninput="calcPlanPreview()"></div>
+                <div><label>المقدمة (الواصل الآن)</label><input type="number" id="plDown" inputmode="numeric" value="0" oninput="calcPlanPreview()"></div>
+            </div>
+
+            <div class="grid2">
+                <div><label>عدد الأشهر *</label><input type="number" id="plMonths" value="6" min="1" oninput="calcPlanPreview()"></div>
+                <div><label>تاريخ أول قسط</label><input type="date" id="plFirstDue"></div>
+            </div>
+
+            <div class="calc-box" id="plCalcBox">
+                المتبقي للتقسيط: <b>0 د.ع</b> | القسط الشهري: <b>0 د.ع</b>
+            </div>
+
+            <label class="chk-row"><input type="checkbox" id="plPrint" checked> 🖨️ طباعة وصل/عقد البيع على الحاسبة</label>
+            <button class="btn v" onclick="submitNewPlan()">✅ تثبيت عقد التقسيط بالحاسبة</button>
+        </div>
+    </div>
+
+    <!-- 1. تسديد قسط -->
     <div id="tabInst" style="display:none;">
         <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
         <div class="card">
             <h3 style="margin:0 0 10px; color:#1e40af;">💵 تسديد قسط سريع</h3>
-            <label>ابحث عن الزبون (الاسم أو الهاتف)</label>
-            <input type="text" id="instSearch" placeholder="اكتب اسم الزبون..." oninput="renderInstList()">
+            <input type="text" id="instSearch" placeholder="🔍 ابحث باسم الزبون أو الهاتف..." oninput="renderInstList()">
             <div id="instList" style="margin-top:10px; max-height:220px; overflow-y:auto;"></div>
             <div id="instPayBox" style="display:none; border-top:2px solid #e2e8f0; margin-top:10px; padding-top:10px;">
                 <div id="instSelInfo" style="background:#eff6ff; padding:10px; border-radius:8px; font-size:13px; margin-bottom:8px;"></div>
@@ -96,11 +148,62 @@
                 <input type="text" id="instNote" placeholder="مثلاً: قسط شهر ...">
                 <label class="chk-row"><input type="checkbox" id="instPrint" checked> 🖨️ طباعة الوصل تلقائياً على الحاسبة</label>
                 <button class="btn g" onclick="submitInstallment()">✅ تثبيت التسديد الآن</button>
-                <button class="btn" style="background:#16a34a; margin-top:6px;" id="waInstBtn" onclick="sendInstWA()">📲 إرسال إشعار واتساب للزبون</button>
+                <button class="btn" style="background:#16a34a; margin-top:6px;" onclick="sendInstWA()">📲 إرسال إشعار واتساب للزبون</button>
             </div>
         </div>
     </div>
 
+    <!-- 2. تسديد دين آجل -->
+    <div id="tabDebtPay" style="display:none;">
+        <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
+        <div class="card">
+            <h3 style="margin:0 0 10px; color:#b45309;">💰 تسديد دين آجل (الدفتر)</h3>
+            <input type="text" id="debtSearch" placeholder="🔍 ابحث باسم الزبون أو المادة..." oninput="renderDebtPayList()">
+            <div id="debtPayList" style="margin-top:10px; max-height:220px; overflow-y:auto;"></div>
+            <div id="debtPayBox" style="display:none; border-top:2px solid #e2e8f0; margin-top:10px; padding-top:10px;">
+                <div id="debtSelInfo" style="background:#fffbeb; padding:10px; border-radius:8px; font-size:13px; margin-bottom:8px;"></div>
+                <label>المبلغ المستلم</label>
+                <input type="number" id="debtAmt" inputmode="numeric">
+                <label>ملاحظة</label>
+                <input type="text" id="debtNote" placeholder="دفعة من الحساب">
+                <label class="chk-row"><input type="checkbox" id="debtPrint" checked> 🖨️ طباعة وصل تسديد دين على الحاسبة</label>
+                <button class="btn o" onclick="submitDebtPayment()">✅ تسجيل الدفعة الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. سند قبض / صرف (مطابق للحاسبة: زبون / مورد / معميل / عام) -->
+    <div id="tabVoucher" style="display:none;">
+        <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
+        <div class="card">
+            <h3 style="margin:0 0 10px; color:#1e40af;">📒 سند قبض / صرف</h3>
+            <label>نوع السند</label>
+            <select id="vType">
+                <option value="in">📥 سند قبض (استلام مبلغ للصندوق)</option>
+                <option value="out">📤 سند صرف (دفع مبلغ من الصندوق)</option>
+            </select>
+            <label>الجهة / الطرف (مثل الحاسبة تماماً)</label>
+            <select id="vPartyType" onchange="renderVoucherParties()">
+                <option value="cust">👤 زبون (من قائمة الزبائن)</option>
+                <option value="supp">🚚 مورد / معميل (من الموردين)</option>
+                <option value="general">🏦 صندوق عام (مصروفات أو إيرادات عامة)</option>
+            </select>
+            <div id="vPartyBox">
+                <label id="vPartyLbl">ابحث واختر الزبون</label>
+                <input type="text" id="vPartySearch" placeholder="🔍 اكتب الاسم للبحث..." oninput="renderVoucherParties()">
+                <select id="vPartyId" style="margin-top:6px;"></select>
+            </div>
+            <label>المبلغ</label>
+            <input type="number" id="vAmt" inputmode="numeric" placeholder="0">
+            <label>البيان / التفاصيل</label>
+            <input type="text" id="vNote" placeholder="اكتب سبب القبض أو الصرف...">
+            <label class="chk-row"><input type="checkbox" id="vPrint" checked> 🖨️ طباعة السند على طابعة الحاسبة</label>
+            <button class="btn g" onclick="submitVoucher()">💾 تثبيت السند في الحاسبة</button>
+            <button class="btn" style="background:#16a34a; margin-top:6px;" onclick="sendVoucherWA()">📲 إرسال إشعار السند واتساب</button>
+        </div>
+    </div>
+
+    <!-- 4. بيع نقدي / آجل -->
     <div id="tabSale" style="display:none;">
         <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
         <div class="card">
@@ -133,23 +236,53 @@
         </div>
     </div>
 
-    <div id="tabVoucher" style="display:none;">
+    <!-- 5. شراء بضاعة من مورد -->
+    <div id="tabPurchase" style="display:none;">
         <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
         <div class="card">
-            <h3 style="margin:0 0 10px; color:#d97706;">📒 سند قبض / صرف</h3>
-            <label>نوع السند</label>
-            <select id="vType">
-                <option value="in">📥 سند قبض (إضافة للصندوق)</option>
-                <option value="out">📤 سند صرف (مصروفات من الصندوق)</option>
+            <h3 style="margin:0 0 10px; color:#d97706;">🚚 شراء بضاعة من مورد / معميل</h3>
+            <label>اختر المورد</label>
+            <select id="purSuppId"></select>
+            <label>المادة المشتراة (من المخزن لزيادة كميتها أو اكتب اسماً جديداً)</label>
+            <select id="purItemSel" onchange="pickPurItem()">
+                <option value="">— مادة جديدة غير مسجلة —</option>
             </select>
-            <label>المبلغ</label>
-            <input type="number" id="vAmt" inputmode="numeric" placeholder="0">
-            <label>البيان / التفاصيل</label>
-            <input type="text" id="vNote" placeholder="اكتب سبب القبض أو الصرف...">
-            <button class="btn o" onclick="submitVoucher()">💾 تسجيل السند في الصندوق</button>
+            <label>اسم المادة</label>
+            <input type="text" id="purName" placeholder="اسم المادة">
+            <div class="grid2">
+                <div><label>الكمية المشتراة</label><input type="number" id="purQty" value="1" step="any"></div>
+                <div><label>سعر شراء الوحدة</label><input type="number" id="purCost" inputmode="numeric"></div>
+            </div>
+            <div class="grid2">
+                <div><label>سعر البيع للزبون</label><input type="number" id="purSellPrice" inputmode="numeric"></div>
+                <div><label>المبلغ المدفوع نقداً للمورد</label><input type="number" id="purPaid" value="0" inputmode="numeric"></div>
+            </div>
+            <button class="btn o" onclick="submitPurchase()">📥 إضافة للمخزن وحساب المورد</button>
         </div>
     </div>
 
+    <!-- 6. إضافة أو تعديل مادة بالمخزن -->
+    <div id="tabStock" style="display:none;">
+        <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
+        <div class="card">
+            <h3 style="margin:0 0 10px; color:#15803d;">📦 إدارة المخزن من الهاتف</h3>
+            <label>اختر مادة لتعديلها أو اتركها لإضافة مادة جديدة</label>
+            <select id="stkSelect" onchange="pickStockEdit()">
+                <option value="">➕ إضافة مادة جديدة للمخزن</option>
+            </select>
+            <label>اسم المادة *</label>
+            <input type="text" id="stkName" placeholder="اسم المادة">
+            <div class="grid2">
+                <div><label>الكمية المتوفرة</label><input type="number" id="stkQty" value="1" step="any"></div>
+                <div><label>سعر الشراء (التكلفة)</label><input type="number" id="stkCost" inputmode="numeric"></div>
+            </div>
+            <label>سعر البيع</label>
+            <input type="number" id="stkPrice" inputmode="numeric">
+            <button class="btn g" onclick="submitStockItem()">💾 حفظ المادة في المخزن</button>
+        </div>
+    </div>
+
+    <!-- 7. إضافة زبون ومستمسكات -->
     <div id="tabCust" style="display:none;">
         <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
         <div class="card">
@@ -172,13 +305,25 @@
         </div>
     </div>
 
+    <!-- 8. المتأخرون عن السداد + واتساب -->
+    <div id="tabLate" style="display:none;">
+        <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
+        <div class="card">
+            <h3 style="margin:0 0 10px; color:#dc2626;">⏰ الزبائن المتأخرون عن السداد</h3>
+            <div id="lateList" style="max-height:400px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- 9. كشف زبون / جرد مخزن / حركات الصندوق -->
     <div id="tabQuery" style="display:none;">
         <button class="back-btn" onclick="openTab('viewHome')">→ رجوع للقائمة</button>
         <div class="card">
-            <h3 style="margin:0 0 10px; color:#1e40af;">🔍 كشف زبون وجرد المخزن</h3>
+            <h3 style="margin:0 0 10px; color:#1e40af;">🔍 كشوفات وجرد سريع</h3>
             <select id="qMode" onchange="renderQueryList()">
                 <option value="cust">👤 كشف حسابات الزبائن (أقساط وآجل)</option>
+                <option value="supp">🚚 حسابات الموردين والمعاميل</option>
                 <option value="stock">📦 جرد مواد المخزن والأسعار</option>
+                <option value="cash">🏦 آخر حركات الصندوق اليوم</option>
             </select>
             <input type="text" id="qSearch" placeholder="🔍 اكتب للبحث..." style="margin-top:8px;" oninput="renderQueryList()">
             <div id="qResults" style="margin-top:10px; max-height:360px; overflow-y:auto;"></div>
@@ -193,8 +338,9 @@
     const SESSION = params.get("session") || "";
     const REQ_PIN = params.get("pin") || "";
 
-    let snap = { shop: "سِندباد", cash: 0, todaySales: 0, todayInst: 0, lateCount: 0, customers: [], items: [], plans: [], debts: [] };
+    let snap = { shop: "سِندباد", cash: 0, todaySales: 0, todayInst: 0, lateCount: 0, customers: [], suppliers: [], items: [], plans: [], debts: [], cashLogs: [] };
     let selectedPlan = null;
+    let selectedDebt = null;
     const custDocs = {};
 
     const docSteps = [
@@ -209,6 +355,10 @@
             document.getElementById("lockScreen").innerHTML = "<h2>⚠️ رابط غير مكتمل</h2><p>يرجى مسح باركود التحكم من شاشة الحاسبة.</p>";
             return;
         }
+        // تعيين تاريخ الشهر القادم تلقائياً لأول قسط
+        const nextM = new Date(); nextM.setMonth(nextM.getMonth() + 1);
+        document.getElementById("plFirstDue").value = nextM.toISOString().slice(0, 10);
+
         if (!REQ_PIN) {
             document.getElementById("lockScreen").style.display = "none";
             document.getElementById("appBody").style.display = "block";
@@ -244,6 +394,8 @@
                 document.getElementById("stLate").innerText = (snap.lateCount || 0) + " زبون";
                 document.getElementById("connStatus").innerText = "🟢 متصل بالحاسبة لحظياً";
                 populateSelects();
+                renderVoucherParties();
+                filterPlanCusts();
             } else {
                 document.getElementById("connStatus").innerText = "🟡 بانتظار تحديث الحاسبة...";
             }
@@ -253,16 +405,29 @@
     }
 
     function populateSelects() {
-        const cSel = document.getElementById("saleCustId");
-        cSel.innerHTML = `<option value="">— اختر الزبون —</option>` + (snap.customers || []).map(c => `<option value="${c.id}">${c.name} (${c.phone || ''})</option>`).join("");
-        const iSel = document.getElementById("saleItemSelect");
-        iSel.innerHTML = `<option value="">— مادة يدوية —</option>` + (snap.items || []).map(i => `<option value="${i.id}" data-price="${i.price}" data-cost="${i.cost}" data-name="${i.name}">${i.name} (متوفر: ${i.qty})</option>`).join("");
+        const custOpts = `<option value="">— اختر الزبون —</option>` + (snap.customers || []).map(c => `<option value="${c.id}" data-phone="${c.phone||''}">${c.name} ${c.phone ? '('+c.phone+')' : ''}</option>`).join("");
+        document.getElementById("saleCustId").innerHTML = custOpts;
+
+        const itemOpts = `<option value="">— مادة يدوية —</option>` + (snap.items || []).map(i => `<option value="${i.id}" data-price="${i.price}" data-cost="${i.cost}" data-name="${i.name}">${i.name} (متوفر: ${i.qty})</option>`).join("");
+        document.getElementById("saleItemSelect").innerHTML = itemOpts;
+        document.getElementById("plItemSelect").innerHTML = itemOpts;
+        document.getElementById("purItemSel").innerHTML = `<option value="">— مادة جديدة غير مسجلة —</option>` + (snap.items || []).map(i => `<option value="${i.id}" data-price="${i.price}" data-cost="${i.cost}" data-name="${i.name}">${i.name} (المتوفر: ${i.qty})</option>`).join("");
+
+        const stkSel = document.getElementById("stkSelect");
+        stkSel.innerHTML = `<option value="">➕ إضافة مادة جديدة للمخزن</option>` + (snap.items || []).map(i => `<option value="${i.id}">${i.name} (الكمية: ${i.qty})</option>`).join("");
+
+        const suppOpts = `<option value="">— اختر المورد / المعميل —</option>` + (snap.suppliers || []).map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+        document.getElementById("purSuppId").innerHTML = suppOpts;
     }
 
     function openTab(id) {
-        ["viewHome", "tabInst", "tabSale", "tabVoucher", "tabCust", "tabQuery"].forEach(t => document.getElementById(t).style.display = "none");
+        ["viewHome", "tabNewPlan", "tabInst", "tabDebtPay", "tabVoucher", "tabSale", "tabPurchase", "tabStock", "tabCust", "tabLate", "tabQuery"].forEach(t => document.getElementById(t).style.display = "none");
         document.getElementById(id).style.display = "block";
+        if (id === "tabNewPlan") { filterPlanCusts(); calcPlanPreview(); }
         if (id === "tabInst") renderInstList();
+        if (id === "tabDebtPay") renderDebtPayList();
+        if (id === "tabVoucher") renderVoucherParties();
+        if (id === "tabLate") renderLateList();
         if (id === "tabQuery") renderQueryList();
     }
 
@@ -279,6 +444,62 @@
         setTimeout(fetchSnapshot, 1800);
     }
 
+    // 0. بيع مادة بالتقسيط (عقد جديد)
+    function filterPlanCusts() {
+        const q = (document.getElementById("plCustSearch").value || "").toLowerCase();
+        const list = (snap.customers || []).filter(c => (c.name + (c.phone || '')).toLowerCase().includes(q));
+        document.getElementById("plCustId").innerHTML = `<option value="">— اختر الزبون —</option>` + list.map(c => `<option value="${c.id}">${c.name} ${c.phone ? '('+c.phone+')' : ''}</option>`).join("");
+    }
+    function pickPlanItem() {
+        const sel = document.getElementById("plItemSelect");
+        const opt = sel.options[sel.selectedIndex];
+        if (sel.value) {
+            document.getElementById("plItemName").value = opt.dataset.name;
+            document.getElementById("plCost").value = opt.dataset.cost;
+            document.getElementById("plTotal").value = opt.dataset.price;
+            calcPlanPreview();
+        }
+    }
+    function calcPlanPreview() {
+        const tot = Number(document.getElementById("plTotal").value) || 0;
+        const down = Number(document.getElementById("plDown").value) || 0;
+        const months = Math.max(1, Number(document.getElementById("plMonths").value) || 1);
+        const rem = Math.max(0, tot - down);
+        const monthly = Math.round(rem / months);
+        document.getElementById("plCalcBox").innerHTML = `المتبقي للتقسيط: <b>${fmt(rem)}</b> | القسط الشهري: <b style="color:#15803d;">${fmt(monthly)}</b>`;
+    }
+    async function submitNewPlan() {
+        const custId = document.getElementById("plCustId").value;
+        const itemId = document.getElementById("plItemSelect").value;
+        const item = document.getElementById("plItemName").value.trim();
+        const qty = parseFloat(document.getElementById("plQty").value) || 1;
+        const cost = Number(document.getElementById("plCost").value) || 0;
+        const total = Number(document.getElementById("plTotal").value) || 0;
+        const down = Number(document.getElementById("plDown").value) || 0;
+        const months = Math.max(1, Number(document.getElementById("plMonths").value) || 1);
+        const firstDue = document.getElementById("plFirstDue").value;
+
+        if (!custId) { alert("⚠️ يرجى اختيار الزبون أولاً"); return; }
+        if (!item || total <= 0) { alert("⚠️ يرجى إدخال اسم المادة والسعر الكلي"); return; }
+        if (down >= total) { alert("⚠️ المقدمة أكبر أو تساوي السعر الكلي"); return; }
+
+        try {
+            await pushCommand({
+                type: "add_installment_plan",
+                custId: Number(custId),
+                itemId: itemId ? Number(itemId) : null,
+                item, qty, cost, total, down, months, firstDue,
+                print: document.getElementById("plPrint").checked
+            });
+            alert("✅ تم تسجيل عقد البيع بالتقسيط في الحاسبة بنجاح!");
+            document.getElementById("plItemName").value = "";
+            document.getElementById("plTotal").value = "";
+            document.getElementById("plDown").value = "0";
+            openTab("viewHome");
+        } catch (e) { alert("❌ تعذر الإرسال"); }
+    }
+
+    // 1. تسديد قسط
     function renderInstList() {
         const q = (document.getElementById("instSearch").value || "").toLowerCase();
         const list = (snap.plans || []).filter(p => p.remain > 0 && (p.custName + p.custPhone + p.item).toLowerCase().includes(q));
@@ -289,7 +510,6 @@
             </div>
         `).join("") || `<div style="text-align:center; color:#64748b; padding:10px;">لا توجد أقساط مطابقة</div>`;
     }
-
     function selectPlanForPay(planId) {
         selectedPlan = (snap.plans || []).find(p => p.id == planId);
         if (!selectedPlan) return;
@@ -297,44 +517,126 @@
         document.getElementById("instSelInfo").innerHTML = `<b>${selectedPlan.custName}</b> — ${selectedPlan.item}<br>المتبقي الكلي: <b>${fmt(selectedPlan.remain)}</b>`;
         document.getElementById("instAmt").value = Math.min(selectedPlan.monthly, selectedPlan.remain);
     }
-
     async function submitInstallment() {
         if (!selectedPlan) return;
         const amt = Number(document.getElementById("instAmt").value) || 0;
         if (amt <= 0 || amt > selectedPlan.remain) { alert("⚠️ مبلغ غير صحيح"); return; }
         try {
-            await pushCommand({
-                type: "pay_installment",
-                planId: selectedPlan.id,
-                amount: amt,
-                note: document.getElementById("instNote").value.trim(),
-                print: document.getElementById("instPrint").checked
-            });
-            alert("✅ تم إرسال تسديد القسط للحاسبة بنجاح!");
+            await pushCommand({ type: "pay_installment", planId: selectedPlan.id, amount: amt, note: document.getElementById("instNote").value.trim(), print: document.getElementById("instPrint").checked });
+            alert("✅ تم إرسال تسديد القسط للحاسبة!");
             selectedPlan.remain -= amt;
             document.getElementById("instPayBox").style.display = "none";
             renderInstList();
-        } catch (e) { alert("❌ تعذر الإرسال، تحقق من الإنترنت"); }
+        } catch (e) { alert("❌ تعذر الإرسال"); }
     }
-
     function sendInstWA() {
         if (!selectedPlan) return;
         let ph = String(selectedPlan.custPhone || "").replace(/\D/g, "");
         if (!ph) { alert("لا يوجد رقم هاتف للزبون"); return; }
-        if (ph.startsWith("00")) ph = ph.slice(2);
-        else if (ph.startsWith("0")) ph = "964" + ph.slice(1);
-        else if (!ph.startsWith("964")) ph = "964" + ph;
+        if (ph.startsWith("00")) ph = ph.slice(2); else if (ph.startsWith("0")) ph = "964" + ph.slice(1); else if (!ph.startsWith("964")) ph = "964" + ph;
         const amt = Number(document.getElementById("instAmt").value) || 0;
         const txt = `السلام عليكم ${selectedPlan.custName}،\nتم استلام مبلغ قسط: ${fmt(amt)} عن (${selectedPlan.item}).\nشكراً لتعاملكم معنا - ${snap.shop}`;
         window.open("https://wa.me" + ph + "?text=" + encodeURIComponent(txt), "_blank");
     }
 
+    // 2. تسديد دين آجل
+    function renderDebtPayList() {
+        const q = (document.getElementById("debtSearch").value || "").toLowerCase();
+        const list = (snap.debts || []).filter(d => d.remain > 0 && ((d.custName || '') + d.item).toLowerCase().includes(q));
+        document.getElementById("debtPayList").innerHTML = list.map(d => `
+            <div class="row-item" onclick="selectDebtForPay(${d.id})" style="cursor:pointer;">
+                <div style="display:flex; justify-content:space-between;"><b>${d.custName || 'زبون'}</b><span class="badge b-org">متبقي: ${fmt(d.remain)}</span></div>
+                <small style="color:#475569;">${d.item}</small>
+            </div>
+        `).join("") || `<div style="text-align:center; color:#64748b; padding:10px;">لا توجد ديون آجلة متبقية</div>`;
+    }
+    function selectDebtForPay(debtId) {
+        selectedDebt = (snap.debts || []).find(d => d.id == debtId);
+        if (!selectedDebt) return;
+        document.getElementById("debtPayBox").style.display = "block";
+        document.getElementById("debtSelInfo").innerHTML = `<b>${selectedDebt.custName}</b> — ${selectedDebt.item}<br>المتبقي بذمته: <b>${fmt(selectedDebt.remain)}</b>`;
+        document.getElementById("debtAmt").value = selectedDebt.remain;
+    }
+    async function submitDebtPayment() {
+        if (!selectedDebt) return;
+        const amt = Number(document.getElementById("debtAmt").value) || 0;
+        if (amt <= 0 || amt > selectedDebt.remain) { alert("⚠️ مبلغ غير صحيح"); return; }
+        try {
+            await pushCommand({ type: "pay_debt", debtId: selectedDebt.id, amount: amt, note: document.getElementById("debtNote").value.trim(), print: document.getElementById("debtPrint").checked });
+            alert("✅ تم تسديد دفعة الدين في الحاسبة!");
+            selectedDebt.remain -= amt;
+            document.getElementById("debtPayBox").style.display = "none";
+            renderDebtPayList();
+        } catch (e) { alert("❌ تعذر الإرسال"); }
+    }
+
+    // 3. سند قبض / صرف (زبون / مورد / معميل / عام)
+    function renderVoucherParties() {
+        const pType = document.getElementById("vPartyType").value;
+        const box = document.getElementById("vPartyBox");
+        const sel = document.getElementById("vPartyId");
+        const q = (document.getElementById("vPartySearch").value || "").toLowerCase();
+
+        if (pType === "general") { box.style.display = "none"; return; }
+        box.style.display = "block";
+        if (pType === "cust") {
+            document.getElementById("vPartyLbl").innerText = "اختر الزبون:";
+            const list = (snap.customers || []).filter(c => (c.name + (c.phone || '')).toLowerCase().includes(q));
+            sel.innerHTML = `<option value="">— اختر الزبون —</option>` + list.map(c => `<option value="${c.id}" data-phone="${c.phone||''}" data-name="${c.name}">${c.name} ${c.phone ? '('+c.phone+')' : ''}</option>`).join("");
+        } else {
+            document.getElementById("vPartyLbl").innerText = "اختر المورد / المعميل:";
+            const list = (snap.suppliers || []).filter(s => (s.name + (s.phone || '')).toLowerCase().includes(q));
+            sel.innerHTML = `<option value="">— اختر المورد / المعميل —</option>` + list.map(s => `<option value="${s.id}" data-phone="${s.phone||''}" data-name="${s.name}">${s.name} ${s.bal ? '(رصيده: '+fmt(s.bal)+')' : ''}</option>`).join("");
+        }
+    }
+    async function submitVoucher() {
+        const vType = document.getElementById("vType").value;
+        const partyType = document.getElementById("vPartyType").value;
+        const partyId = document.getElementById("vPartyId").value;
+        const amt = Number(document.getElementById("vAmt").value) || 0;
+        const note = document.getElementById("vNote").value.trim();
+
+        if (partyType !== "general" && !partyId) { alert("⚠️ يرجى اختيار الزبون أو المورد"); return; }
+        if (amt <= 0) { alert("⚠️ أدخل مبلغاً صحيحاً"); return; }
+
+        const selEl = document.getElementById("vPartyId");
+        const partyName = partyType === "general" ? "" : (selEl.options[selEl.selectedIndex]?.dataset.name || "");
+
+        try {
+            await pushCommand({
+                type: "add_voucher_pro",
+                vType, partyType,
+                partyId: partyId ? Number(partyId) : null,
+                partyName, amount: amt, note,
+                print: document.getElementById("vPrint").checked
+            });
+            alert("✅ تم تثبيت السند في الحاسبة وترحيله للحساب!");
+            document.getElementById("vAmt").value = "";
+            document.getElementById("vNote").value = "";
+            openTab("viewHome");
+        } catch (e) { alert("❌ فشل الإرسال"); }
+    }
+    function sendVoucherWA() {
+        const partyType = document.getElementById("vPartyType").value;
+        if (partyType === "general") { alert("اختر زبوناً أو مورداً لإرسال إشعار واتساب"); return; }
+        const selEl = document.getElementById("vPartyId");
+        const opt = selEl.options[selEl.selectedIndex];
+        let ph = String(opt?.dataset.phone || "").replace(/\D/g, "");
+        if (!ph) { alert("لا يوجد رقم هاتف مسجل لهذا الطرف"); return; }
+        if (ph.startsWith("00")) ph = ph.slice(2); else if (ph.startsWith("0")) ph = "964" + ph.slice(1); else if (!ph.startsWith("964")) ph = "964" + ph;
+        const vTypeTxt = document.getElementById("vType").value === "in" ? "سند قبض" : "سند صرف";
+        const amt = Number(document.getElementById("vAmt").value) || 0;
+        const note = document.getElementById("vNote").value.trim();
+        const txt = `السلام عليكم ${opt.dataset.name}،\nتم تنظيم (${vTypeTxt}) بمبلغ: ${fmt(amt)}${note ? '\nالبيان: '+note : ''}.\n${snap.shop}`;
+        window.open("https://wa.me" + ph + "?text=" + encodeURIComponent(txt), "_blank");
+    }
+
+    // 4. بيع نقدي / آجل
     function toggleSaleType() {
         const isDebt = document.getElementById("saleType").value === "debt";
         document.getElementById("saleCustWrap").style.display = isDebt ? "block" : "none";
         document.getElementById("saleDownWrap").style.display = isDebt ? "block" : "none";
     }
-
     function pickRemoteItem() {
         const sel = document.getElementById("saleItemSelect");
         const opt = sel.options[sel.selectedIndex];
@@ -343,7 +645,6 @@
             document.getElementById("saleUnit").value = opt.dataset.price;
         }
     }
-
     async function submitSale() {
         const sType = document.getElementById("saleType").value;
         const itemId = document.getElementById("saleItemSelect").value;
@@ -352,39 +653,74 @@
         const unit = Number(document.getElementById("saleUnit").value) || 0;
         const custId = document.getElementById("saleCustId").value;
         const down = Number(document.getElementById("saleDown").value) || 0;
-
         if (!name || qty <= 0 || unit <= 0) { alert("⚠️ أكمل بيانات المادة والكمية والسعر"); return; }
         if (sType === "debt" && !custId) { alert("⚠️ اختر الزبون للبيع بالآجل"); return; }
-
         try {
-            await pushCommand({
-                type: sType === "cash" ? "add_cash_sale" : "add_debt_sale",
-                itemId: itemId ? Number(itemId) : null,
-                custId: custId ? Number(custId) : null,
-                name, qty, unit, down,
-                print: document.getElementById("salePrint").checked
-            });
+            await pushCommand({ type: sType === "cash" ? "add_cash_sale" : "add_debt_sale", itemId: itemId ? Number(itemId) : null, custId: custId ? Number(custId) : null, name, qty, unit, down, print: document.getElementById("salePrint").checked });
             alert("✅ تم تسجيل عملية البيع في الحاسبة!");
-            document.getElementById("saleName").value = "";
-            document.getElementById("saleUnit").value = "";
+            document.getElementById("saleName").value = ""; document.getElementById("saleUnit").value = "";
             openTab("viewHome");
         } catch (e) { alert("❌ فشل الإرسال"); }
     }
 
-    async function submitVoucher() {
-        const vType = document.getElementById("vType").value;
-        const amt = Number(document.getElementById("vAmt").value) || 0;
-        const note = document.getElementById("vNote").value.trim();
-        if (amt <= 0 || !note) { alert("⚠️ أدخل المبلغ والبيان"); return; }
+    // 5. شراء بضاعة من مورد
+    function pickPurItem() {
+        const sel = document.getElementById("purItemSel");
+        const opt = sel.options[sel.selectedIndex];
+        if (sel.value) {
+            document.getElementById("purName").value = opt.dataset.name;
+            document.getElementById("purCost").value = opt.dataset.cost;
+            document.getElementById("purSellPrice").value = opt.dataset.price;
+        }
+    }
+    async function submitPurchase() {
+        const suppId = document.getElementById("purSuppId").value;
+        const itemId = document.getElementById("purItemSel").value;
+        const name = document.getElementById("purName").value.trim();
+        const qty = parseFloat(document.getElementById("purQty").value) || 0;
+        const cost = Number(document.getElementById("purCost").value) || 0;
+        const price = Number(document.getElementById("purSellPrice").value) || 0;
+        const paid = Number(document.getElementById("purPaid").value) || 0;
+        if (!name || qty <= 0 || cost <= 0) { alert("⚠️ أدخل اسم المادة والكمية وسعر الشراء"); return; }
         try {
-            await pushCommand({ type: "add_voucher", vType, amount: amt, note });
-            alert("✅ تم تسجيل السند في الصندوق بنجاح!");
-            document.getElementById("vAmt").value = "";
-            document.getElementById("vNote").value = "";
+            await pushCommand({ type: "add_purchase", suppId: suppId ? Number(suppId) : null, itemId: itemId ? Number(itemId) : null, name, qty, cost, price, paid });
+            alert("✅ تم تسجيل الشراء وإضافة الكمية للمخزن وحساب المورد!");
+            document.getElementById("purName").value = "";
             openTab("viewHome");
         } catch (e) { alert("❌ فشل الإرسال"); }
     }
 
+    // 6. إدارة المخزن
+    function pickStockEdit() {
+        const id = document.getElementById("stkSelect").value;
+        const it = (snap.items || []).find(x => x.id == id);
+        if (it) {
+            document.getElementById("stkName").value = it.name;
+            document.getElementById("stkQty").value = it.qty;
+            document.getElementById("stkCost").value = it.cost;
+            document.getElementById("stkPrice").value = it.price;
+        } else {
+            document.getElementById("stkName").value = "";
+            document.getElementById("stkQty").value = 1;
+            document.getElementById("stkCost").value = "";
+            document.getElementById("stkPrice").value = "";
+        }
+    }
+    async function submitStockItem() {
+        const id = document.getElementById("stkSelect").value;
+        const name = document.getElementById("stkName").value.trim();
+        const qty = parseFloat(document.getElementById("stkQty").value) || 0;
+        const cost = Number(document.getElementById("stkCost").value) || 0;
+        const price = Number(document.getElementById("stkPrice").value) || 0;
+        if (!name || price <= 0) { alert("⚠️ أدخل اسم المادة وسعر البيع"); return; }
+        try {
+            await pushCommand({ type: "upsert_item", itemId: id ? Number(id) : null, name, qty, cost, price });
+            alert("✅ تم تحديث المخزن في الحاسبة!");
+            openTab("viewHome");
+        } catch (e) { alert("❌ فشل الإرسال"); }
+    }
+
+    // 7. إضافة زبون ومستمسكات
     function buildDocInputs() {
         const area = document.getElementById("custDocsArea");
         docSteps.forEach((st, i) => {
@@ -400,7 +736,6 @@
             `;
         });
     }
-
     function compressCustDoc(inp, idx, key) {
         const f = inp.files[0]; if (!f) return;
         const r = new FileReader();
@@ -421,51 +756,63 @@
         };
         r.readAsDataURL(f);
     }
-
     async function submitNewCustomer() {
         const name = document.getElementById("cName").value.trim();
         if (!name) { alert("⚠️ أدخل اسم الزبون"); return; }
         const btn = document.getElementById("saveCustBtn");
         btn.disabled = true; btn.innerText = "⏳ جاري الإرسال للحاسبة...";
         try {
-            await pushCommand({
-                type: "add_customer",
-                name,
-                phone: document.getElementById("cPhone").value.trim(),
-                addr: document.getElementById("cAddr").value.trim(),
-                gName: document.getElementById("cGName").value.trim(),
-                gPhone: document.getElementById("cGPhone").value.trim(),
-                docs: custDocs
-            });
+            await pushCommand({ type: "add_customer", name, phone: document.getElementById("cPhone").value.trim(), addr: document.getElementById("cAddr").value.trim(), gName: document.getElementById("cGName").value.trim(), gPhone: document.getElementById("cGPhone").value.trim(), docs: custDocs });
             alert("✅ تم إرسال الزبون ومستمسكاته إلى الحاسبة!");
             openTab("viewHome");
         } catch (e) { alert("❌ فشل الإرسال"); }
         btn.disabled = false; btn.innerText = "✅ حفظ الزبون والمستمسكات بالحاسبة";
     }
 
+    // 8. المتأخرون عن السداد
+    function renderLateList() {
+        const lates = (snap.plans || []).filter(p => p.isLate && p.remain > 0);
+        document.getElementById("lateList").innerHTML = lates.map(p => {
+            let ph = String(p.custPhone || "").replace(/\D/g, "");
+            if (ph.startsWith("0")) ph = "964" + ph.slice(1);
+            const msg = encodeURIComponent(`السلام عليكم ${p.custName}، نود تذكيركم باستحقاق قسط (${p.item}) بمبلغ ${fmt(p.monthly)}. شكراً لكم - ${snap.shop}`);
+            return `<div class="row-item">
+                <div style="display:flex; justify-content:space-between;"><b>${p.custName}</b><span class="badge b-red">متأخر</span></div>
+                <small>${p.item} | القسط: ${fmt(p.monthly)} | المتبقي: ${fmt(p.remain)}</small><br>
+                ${ph ? `<a href="https://wa.me${ph}?text=${msg}" target="_blank" style="display:inline-block; margin-top:6px; background:#16a34a; color:#fff; padding:5px 10px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:bold;">📲 تذكير واتساب</a>` : ''}
+            </div>`;
+        }).join("") || `<div style="text-align:center; color:#15803d; padding:15px;">🎉 لا يوجد متأخرون عن السداد حالياً</div>`;
+    }
+
+    // 9. الكشوفات والجرد والصندوق
     function renderQueryList() {
         const mode = document.getElementById("qMode").value;
         const q = (document.getElementById("qSearch").value || "").toLowerCase();
         const box = document.getElementById("qResults");
         if (mode === "stock") {
             const list = (snap.items || []).filter(i => (i.name || "").toLowerCase().includes(q));
-            box.innerHTML = list.map(i => `
-                <div class="row-item">
-                    <div style="display:flex; justify-content:space-between;"><b>${i.name}</b><span class="badge b-grn">المتوفر: ${i.qty}</span></div>
-                    <small>سعر البيع: <b>${fmt(i.price)}</b> | التكلفة: ${fmt(i.cost)}</small>
-                </div>
-            `).join("") || "لا توجد مواد";
+            box.innerHTML = list.map(i => `<div class="row-item"><div style="display:flex; justify-content:space-between;"><b>${i.name}</b><span class="badge b-grn">المتوفر: ${i.qty}</span></div><small>سعر البيع: <b>${fmt(i.price)}</b> | التكلفة: ${fmt(i.cost)}</small></div>`).join("") || "لا توجد مواد";
+        } else if (mode === "supp") {
+            const list = (snap.suppliers || []).filter(s => (s.name || "").toLowerCase().includes(q));
+            box.innerHTML = list.map(s => `<div class="row-item"><div style="display:flex; justify-content:space-between;"><b>${s.name}</b><span class="badge b-org">الرصيد: ${fmt(s.bal)}</span></div><small>${s.phone || ''}</small></div>`).join("") || "لا يوجد موردون";
+        } else if (mode === "cash") {
+            const list = (snap.cashLogs || []).filter(c => (c.note || "").toLowerCase().includes(q));
+            box.innerHTML = list.map(c => `<div class="row-item"><div style="display:flex; justify-content:space-between;"><b>${c.note || 'حركة صندوق'}</b><span class="badge ${c.type==='in'?'b-grn':'b-red'}">${c.type==='in'?'+':'-'} ${fmt(c.amount)}</span></div><small>${c.date || ''}</small></div>`).join("") || "لا توجد حركات";
         } else {
             const list = (snap.customers || []).filter(c => (c.name + (c.phone || "")).toLowerCase().includes(q));
             box.innerHTML = list.map(c => {
                 const pRem = (snap.plans || []).filter(p => p.custId == c.id).reduce((a, b) => a + b.remain, 0);
                 const dRem = (snap.debts || []).filter(d => d.custId == c.id).reduce((a, b) => a + b.remain, 0);
-                return `<div class="row-item">
-                    <b>${c.name}</b> <small>(${c.phone || 'بدون هاتف'})</small><br>
-                    <small>متبقي أقساط: <b style="color:#dc2626;">${fmt(pRem)}</b> | متبقي آجل: <b style="color:#d97706;">${fmt(dRem)}</b></small>
-                </div>`;
+                return `<div class="row-item"><b>${c.name}</b> <small>(${c.phone || 'بدون هاتف'})</small><br><small>متبقي أقساط: <b style="color:#dc2626;">${fmt(pRem)}</b> | متبقي آجل: <b style="color:#d97706;">${fmt(dRem)}</b></small></div>`;
             }).join("") || "لا يوجد زبائن";
         }
+    }
+
+    async function sendCloudBackup() {
+        try {
+            await pushCommand({ type: "cloud_backup" });
+            alert("✅ تم إرسال أمر المزامنة والنسخ الاحتياطي للحاسبة!");
+        } catch (e) { alert("❌ تعذر الإرسال"); }
     }
 
     async function sendLockPC() {
