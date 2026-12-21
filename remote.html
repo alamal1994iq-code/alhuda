@@ -606,7 +606,7 @@
             await pushCommand({
                 type: "add_voucher_pro",
                 vType, partyType,
-                partyId: partyId ? Number(partyId) : null,
+                         partyId: partyId || null,
                 partyName, amount: amt, note,
                 print: document.getElementById("vPrint").checked
             });

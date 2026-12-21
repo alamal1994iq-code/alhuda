@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ali</title>
-<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - ali">
-<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — ali">
+<title>muhammed</title>
+<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - muhammed">
+<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — muhammed">
 <meta property="og:image" content="https://alamal1994iq-code.github.io/alhuda/sindbad-logo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -1481,7 +1481,7 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 
     const w = window.open('', '_blank');
     w.document.write(`
-        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>ali</title>
+        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>muhammed</title>
         <style>
             body { font-family: Tahoma, Arial, sans-serif; padding: 20px; color: #0f172a; }
             .hdr { text-align: center; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px; }
@@ -1521,11 +1521,11 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 let lastP={h:'',w:true};
 function doPrint(html,size){const w=size=='80';lastP={h:html,w};$('#pa').className=w?'t80':'a4';$('#pa').innerHTML=html;$('#ps').textContent=w?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
 modal('معاينة الطباعة',`<div class="pv" style="border:1px dashed #94a3b8;padding:8px;background:#fff;${w?'max-width:302px;margin:auto;':''}">${html}</div><div style="margin-top:10px;text-align:center"><button type="button" class="btn" onclick="tryPrint()">🖨 طباعة</button><button type="button" class="btn l" onclick="openWin()">فتح في نافذة جديدة</button><button type="button" class="btn o" onclick="dlRcpt()">⬇️ تنزيل كملف</button></div><p class="mu" style="margin-top:10px;font-size:12px;text-align:center">إذا لم تعمل الطباعة هنا فالسبب قيود المعاينة. نزّل الوصل كملف، أو افتح ملف النظام مباشرة في Chrome ثم اطبع.</p>`,null,!w)}
-function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>ali</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
+function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhammed</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();toast('تم التنزيل. افتح الملف واطبعه')}catch(e){toast('التنزيل غير متاح في هذه المعاينة')}}
 function tryPrint(){try{window.print()}catch(e){alert('الطباعة غير متاحة هنا. افتح الملف مباشرة في المتصفح أو استخدم "فتح في نافذة جديدة"')}}
 function openWin(){const w=window.open('','_blank');if(!w){alert('المتصفح منع النافذة المنبثقة. افتح ملف النظام مباشرة في المتصفح للطباعة');return}
-w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>ali</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
+w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhammed</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
 const shopInfo=()=>(S.shopPhone||S.shopAddr)?`<div style="text-align:center">${S.shopPhone?'📞 '+esc(S.shopPhone):''}${S.shopPhone&&S.shopAddr?' — ':''}${S.shopAddr?'📍 '+esc(S.shopAddr):''}</div>`:'';
 const head=t=>`<h3>${esc(S.shop)}</h3>${shopInfo()}<h4>${t}</h4><div style="text-align:center">${new Date().toLocaleString('ar-IQ')}</div><hr>`;
 function rcpt(cid,pid){const c=S.contracts.find(x=>x.id==cid),p=c.payments.find(x=>x.id==pid),s=cs(c);
@@ -2180,7 +2180,7 @@ function printSalesReport(){
 const shopName = S.shop || 'نظام سِندباد';
   
   const w=window.open('','','width=850,height=700');
-  w.document.write(`<html dir="rtl" lang="ar"><head><title>ali</title>
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>muhammed</title>
   <style>
     body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#111}
     .hdr{text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:15px}
@@ -4997,7 +4997,7 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = 'private_sync_ali1994';
+const SYNC_NODE = 'private_sync_muh2027';
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
 let lastPushedHash = "";
@@ -5064,7 +5064,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - ali';
+    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - muhammed';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
@@ -6126,7 +6126,7 @@ itemM = function(id) {
                 bar.className = 'top-back-bar';
                 bar.innerHTML = `
                     <button type="button" class="btn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:14px;padding:8px 16px;" onclick="backToHub()">🏠 رجوع للقائمة الرئيسية</button>
-                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - ali')}</span>
+                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - muhammed')}</span>
                 `;
                 main.prepend(bar);
             }
@@ -6318,8 +6318,8 @@ itemM = function(id) {
 <!-- ========================================== -->
 <script>
 (function initTrialGuard() {
-    const TRIAL_EXPIRY = '2026-12-22'; // يتم تعديلها تلقائياً من ملف التجهيز
-    const TRIAL_DAYS_TOTAL = '1';     // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_EXPIRY = '2026-12-23'; // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_DAYS_TOTAL = '2';     // يتم تعديلها تلقائياً من ملف التجهيز
     const DEV_NAME = "محمد الشمري";
     const DEV_PHONE = "07838102943";
 
@@ -8293,7 +8293,7 @@ window.openQuickCustomerQRSearchModal = function() {
     setTimeout(() => inp.focus(), 50);
 };
 // =========================================================================
-// نظام ريموت تحكم التاجر الشامل عبر الباركود (QR Remote Control)
+// نظام ريموت تحكم التاجر الشامل عبر الباركود (QR Remote Control - نسخة مطابقة 100%)
 // =========================================================================
 (function initMerchantRemoteControl() {
     if (!S.remoteCfg) {
@@ -8361,32 +8361,38 @@ window.openQuickCustomerQRSearchModal = function() {
         const td = today();
         const todaySales = sum((S.sales || []).filter(s => (s.date || '').startsWith(td)), s => s.total);
         let todayInst = 0, lateCount = 0;
-        const plansSnap = (S.plans || []).map(p => {
-            const paid = sum(p.payments || [], x => x.amount);
-            const remain = Math.max(0, (p.total || 0) - (p.down || 0) - paid);
-            (p.payments || []).forEach(x => { if ((x.date || '').startsWith(td)) todayInst += Number(x.amount) || 0; });
-            const isLate = remain > 0 && p.nextDue && p.nextDue < td;
+
+        // 1. عقود الأقساط الحقيقية في نظامك (S.contracts)
+        const plansSnap = (S.contracts || []).map(c => {
+            const st = cs(c);
+            (c.payments || []).forEach(x => { if ((x.date || '').startsWith(td)) todayInst += Number(x.amount) || 0; });
+            const isLate = st.remain > 0 && st.st === 'late';
             if (isLate) lateCount++;
-            const c = S.customers.find(x => x.id == p.custId) || { name: 'زبون', phone: '' };
-            return { id: p.id, custId: p.custId, custName: c.name, custPhone: c.phone, item: p.item, monthly: p.monthly, remain, isLate };
+            const u = cu(c);
+            return { id: c.id, custId: c.custId, custName: u.name, custPhone: u.phone, item: c.item, monthly: st.monthly, remain: Math.max(0, st.remain), isLate };
         });
 
+        // 2. ديون الآجل (S.debts)
         const debtsSnap = (S.debts || []).map(d => {
-            const paid = sum(d.payments || [], x => x.amount);
-            const remain = Math.max(0, (d.price || 0) - (d.down || 0) - paid);
-            const c = S.customers.find(x => x.id == d.custId) || { name: 'زبون' };
-            return { id: d.id, custId: d.custId, custName: c.name, item: d.item, remain };
+            const st = dc(d);
+            const u = cu(d);
+            return { id: d.id, custId: d.custId, custName: u.name, item: d.item, remain: Math.max(0, st.remain) };
         });
 
-        const suppsSnap = (S.suppliers || S.supps || []).map(s => ({
-            id: s.id, name: s.name, phone: s.phone || '', bal: s.bal || s.balance || 0
-        }));
+        // 3. الموردون + المعاميل (العملاء)
+        const suppsSnap = [
+            ...(S.suppliers || []).map(s => ({ id: 'sup_' + s.id, name: '🏢 مورد: ' + s.name, phone: s.phone || '', bal: supRem(s) })),
+            ...(S.agents || []).map(a => ({ id: 'ag_' + a.id, name: '🤝 معميل: ' + a.name, phone: a.phone || '', bal: agBal(a) }))
+        ];
 
-const allMoves = typeof getAllCashMovements === 'function' ? getAllCashMovements() : [];
-const cashBal = allMoves.reduce((acc, m) => acc + (m.kind === 'in' ? Number(m.amount || 0) : -Number(m.amount || 0)), 0);
-const cashLogs = allMoves.slice().reverse().slice(0, 25).map(m => ({
-    type: m.kind, amount: m.amount, note: (m.typeName ? m.typeName + ': ' : '') + (m.desc || m.opTitle || ''), date: (m.displayDate || m.date || '') + (m.time && m.time !== '—' ? ' | ' + m.time : '')
-}));
+        const allMoves = typeof getAllCashMovements === 'function' ? getAllCashMovements() : [];
+        const cashBal = typeof totals === 'function' ? totals().cash : allMoves.reduce((acc, m) => acc + (m.kind === 'in' ? Number(m.amount || 0) : -Number(m.amount || 0)), 0);
+        const cashLogs = allMoves.slice(0, 25).map(m => ({
+            type: m.kind,
+            amount: m.amount,
+            note: (m.typeName ? m.typeName + ': ' : '') + (m.desc || m.opTitle || ''),
+            date: (m.displayDate || m.date || '') + (m.time && m.time !== '—' ? ' | ' + m.time : '')
+        }));
 
         try {
             await fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/snapshot.json`, {
@@ -8428,182 +8434,207 @@ const cashLogs = allMoves.slice().reverse().slice(0, 25).map(m => ({
     }
 
     function executeRemoteCommand(cmd) {
+        // 1. عقد تقسيط جديد (يحفظ في S.contracts بالضبط مثل instM)
         if (cmd.type === 'add_installment_plan') {
+            const nq = parseFloat(cmd.qty) || 1;
             if (cmd.itemId) {
                 const it = S.items.find(x => x.id == cmd.itemId);
-                if (it) it.qty = Math.max(0, Math.round((it.qty - (cmd.qty || 1)) * 100) / 100);
+                if (it) it.qty = Math.max(0, Math.round((it.qty - nq) * 100) / 100);
             }
-            const rem = Math.max(0, Number(cmd.total) - Number(cmd.down || 0));
-            const monthly = Math.round(rem / Math.max(1, Number(cmd.months) || 1));
-            const planId = uid();
-            S.plans = S.plans || [];
-            S.plans.push({
-                id: planId,
+            const cid = uid();
+            S.contracts.push({
+                id: cid,
                 custId: Number(cmd.custId),
-                itemId: cmd.itemId || null,
                 item: cmd.item,
-                qty: cmd.qty || 1,
-                cost: Number(cmd.cost) || 0,
-                total: Number(cmd.total),
-                down: Number(cmd.down) || 0,
-                months: Number(cmd.months) || 1,
-                monthly,
                 date: today(),
-                nextDue: cmd.firstDue || today(),
+                cost: n0(cmd.cost),
+                price: n0(cmd.total),
+                down: n0(cmd.down),
+                months: Math.max(1, parseInt(cmd.months) || 1),
+                start: cmd.firstDue || addM(today(), 1),
                 payments: []
             });
             save(); render();
             toast(`📱 تم تسجيل عقد تقسيط جديد من الهاتف: ${cmd.item}`);
-            if (cmd.print && typeof planContract === 'function') setTimeout(() => planContract(planId), 200);
-        } else if (cmd.type === 'pay_installment') {
-            const p = (S.plans || []).find(x => x.id == cmd.planId);
-            if (p) {
+            if (cmd.print && typeof stmt === 'function') setTimeout(() => stmt(cid), 200);
+        }
+        // 2. تسديد قسط (يحفظ في S.contracts ويطبع بـ rcpt)
+        else if (cmd.type === 'pay_installment') {
+            const c = (S.contracts || []).find(x => x.id == cmd.planId);
+            if (c) {
                 const payId = uid();
-                p.payments = p.payments || [];
-                p.payments.push({ id: payId, amount: Number(cmd.amount), date: today(), note: cmd.note || 'تسديد عبر ريموت التاجر' });
+                c.payments = c.payments || [];
+                c.payments.push({ id: payId, amount: n0(cmd.amount), date: today(), note: cmd.note || 'تسديد عبر ريموت التاجر' });
+                c.payments.sort((x, y) => x.date < y.date ? -1 : 1);
                 save(); render();
-                toast(`📱 تم تسديد قسط من الهاتف: ${fmt(cmd.amount)}`);
-                if (cmd.print && typeof pRcpt === 'function') setTimeout(() => pRcpt(p.id, payId), 200);
+                toast(`📱 تم تسديد قسط (${fmt(cmd.amount)}) للزبون: ${cu(c).name}`);
+                if (cmd.print && typeof rcpt === 'function') setTimeout(() => rcpt(c.id, payId), 200);
             }
-        } else if (cmd.type === 'pay_debt') {
+        }
+        // 3. تسديد دين آجل (يحفظ في S.debts ويطبع بـ dRcpt)
+        else if (cmd.type === 'pay_debt') {
             const d = (S.debts || []).find(x => x.id == cmd.debtId);
             if (d) {
                 const payId = uid();
                 d.payments = d.payments || [];
-                d.payments.push({ id: payId, amount: Number(cmd.amount), date: today(), note: cmd.note || 'تسديد دين عبر الهاتف' });
+                d.payments.push({ id: payId, amount: n0(cmd.amount), date: today(), note: cmd.note || 'تسديد دين عبر الهاتف' });
+                d.payments.sort((x, y) => x.date < y.date ? -1 : 1);
                 save(); render();
-                toast(`📱 تم تسديد دين آجل من الهاتف: ${fmt(cmd.amount)}`);
+                toast(`📱 تم تسديد دين آجل (${fmt(cmd.amount)}) للزبون: ${cu(d).name}`);
                 if (cmd.print && typeof dRcpt === 'function') setTimeout(() => dRcpt(d.id, payId), 200);
             }
-        } else if (cmd.type === 'add_voucher_pro') {
-            const amt = Number(cmd.amount) || 0;
-            const noteTxt = (cmd.note || '') + ' (ريموت)';
-            const newId = uid();
+        }
+        // 4. سند قبض / صرف المطابق لـ agentQuickTxM 100% (يخصم من الزبون/المورد/المعميل)
+        else if (cmd.type === 'add_voucher_pro') {
+            const amt = n0(cmd.amount);
+            const note = (cmd.note || '').trim();
+            const txType = cmd.vType; // 'in' أو 'out'
+            const rawPartyId = String(cmd.partyId || '');
 
-            if (cmd.partyType === 'cust' && cmd.partyId) {
-                const c = (S.customers || []).find(x => x.id == cmd.partyId);
-                S.custCash = S.custCash || [];
-                S.custCash.push({
-                    id: newId,
-                    custId: Number(cmd.partyId),
-                    cust: c ? c.name : (cmd.partyName || ''),
-                    type: cmd.vType,
-                    amt: amt,
-                    note: noteTxt,
-                    date: today()
-                });
-                if (cmd.print && typeof custCashRcpt === 'function') setTimeout(() => custCashRcpt(newId), 200);
-            } else if (cmd.partyType === 'supp' && cmd.partyId) {
-                const supList = S.suppliers || S.supps || [];
-                const sp = supList.find(x => x.id == cmd.partyId);
-                const agList = S.agents || [];
-                const agObj = agList.find(x => x.id == cmd.partyId);
-
-                if (agObj) {
-                    S.agents.push({
-                        id: newId,
-                        ag: agObj.ag || agObj.name || cmd.partyName,
-                        code: agObj.code || '',
-                        type: cmd.vType,
-                        amt: amt,
-                        note: noteTxt,
-                        date: today()
-                    });
+            if (cmd.partyType === 'cust' && rawPartyId) {
+                const c = S.customers.find(x => String(x.id) === rawPartyId);
+                if (c) {
+                    const txId = uid();
+                    c.cashTxs = c.cashTxs || [];
+                    if (txType === 'in') {
+                        let left = amt;
+                        // تسديد الأقساط المفتوحة للزبون أولاً
+                        (S.contracts || []).filter(x => x.custId == c.id && cs(x).remain > 0).forEach(k => {
+                            if (left <= 0) return;
+                            const payPart = Math.min(left, cs(k).remain);
+                            k.payments.push({ id: txId, amount: payPart, date: today(), note: note || 'سند قبض (ريموت)' });
+                            left -= payPart;
+                        });
+                        // تسديد الديون الآجلة المفتوحة ثانياً
+                        (S.debts || []).filter(x => x.custId == c.id && dc(x).remain > 0).forEach(d => {
+                            if (left <= 0) return;
+                            const payPart = Math.min(left, dc(d).remain);
+                            d.payments.push({ id: txId, amount: payPart, date: today(), note: note || 'سند قبض (ريموت)' });
+                            left -= payPart;
+                        });
+                        const isLinkedSale = left > 0;
+                        if (isLinkedSale) {
+                            S.sales.push({ id: txId, custId: c.id, custTxId: txId, date: today(), custName: c.name, custPhone: c.phone || '', name: `سند قبض: ${c.name}` + (note ? ` (${note})` : ''), qty: 1, total: left, cost: left });
+                        }
+                        c.cashTxs.push({ id: txId, type: 'in', amount: amt, date: today(), note: note || 'سند قبض (ريموت)', linkedSale: isLinkedSale });
+                    } else {
+                        c.cashTxs.push({ id: txId, type: 'out', amount: amt, date: today(), note: note || 'سند صرف (ريموت)', linkedExp: true });
+                        S.expenses.push({ id: txId, custId: c.id, custTxId: txId, cat: 'سند صرف لزبون', amount: amt, date: today(), note: `صرف للزبون: ${c.name}` + (note ? ` - ${note}` : '') });
+                    }
+                    toast(`📱 تم تثبيت سند ${txType === 'in' ? 'قبض' : 'صرف'} (${fmt(amt)}) للزبون: ${c.name}`);
+                }
+            } else if (cmd.partyType === 'supp' && rawPartyId) {
+                if (rawPartyId.startsWith('ag_')) {
+                    const agId = rawPartyId.slice(3);
+                    const a = (S.agents || []).find(x => String(x.id) === agId);
+                    if (a) {
+                        a.txs = a.txs || [];
+                        a.txs.push({ id: uid(), type: txType, amount: amt, date: today(), note: note || 'سند من الهاتف' });
+                        toast(`📱 تم تثبيت سند ${txType === 'in' ? 'قبض' : 'صرف'} للمعميل: ${a.name}`);
+                    }
                 } else {
-                    S.supPays = S.supPays || [];
-                    S.supPays.push({
-                        id: newId,
-                        supId: Number(cmd.partyId),
-                        sup: sp ? sp.name : (cmd.partyName || ''),
-                        type: cmd.vType,
-                        amt: amt,
-                        note: noteTxt,
-                        date: today()
-                    });
+                    const supId = rawPartyId.startsWith('sup_') ? rawPartyId.slice(4) : rawPartyId;
+                    const s = (S.suppliers || []).find(x => String(x.id) === supId);
+                    if (s) {
+                        if (txType === 'out') s.payments.push({ id: uid(), amount: amt, date: today(), note: note || 'سند صرف للمورد (ريموت)' });
+                        else s.debts.push({ id: uid(), amount: amt, date: today(), note: note || 'سند قبض / بضاعة من المورد (ريموت)' });
+                        toast(`📱 تم تثبيت سند ${txType === 'in' ? 'قبض' : 'صرف'} للمورد: ${s.name}`);
+                    }
                 }
             } else {
-                // صندوق عام (مصروفات أو إيرادات عامة)
-                if (cmd.vType === 'out') {
-                    S.exps = S.exps || [];
-                    S.exps.push({ id: newId, name: noteTxt, amt: amt, date: today() });
+                // صندوق عام
+                if (txType === 'out') {
+                    S.expenses.push({ id: uid(), cat: 'صرف عام (ريموت)', amount: amt, date: today(), note: note || 'مصروفات من الهاتف' });
                 } else {
-                    S.custCash = S.custCash || [];
-                    S.custCash.push({ id: newId, custId: 0, cust: 'إيراد عام', type: 'in', amt: amt, note: noteTxt, date: today() });
+                    S.sales.push({ id: uid(), date: today(), name: `إيراد عام: ${note || 'قبض من الهاتف'}`, qty: 1, total: amt, cost: amt });
                 }
+                toast(`📱 تم تثبيت سند ${txType === 'in' ? 'قبض' : 'صرف'} عام (${fmt(amt)})`);
             }
             save(); render();
-            toast(`📱 تم تثبيت سند ${cmd.vType === 'in' ? 'قبض' : 'صرف'} (${fmt(amt)}) من الهاتف`);
-        } else if (cmd.type === 'add_cash_sale') {
+        }
+        // 5. بيع نقدي
+        else if (cmd.type === 'add_cash_sale') {
             let cost = 0;
             if (cmd.itemId) {
                 const it = S.items.find(x => x.id == cmd.itemId);
-                if (it) { it.qty -= cmd.qty; cost = Math.round(it.cost * cmd.qty); }
+                if (it) { it.qty = Math.max(0, it.qty - cmd.qty); cost = Math.round(it.cost * cmd.qty); }
             }
             const saleId = uid();
             S.sales.push({ id: saleId, date: today(), itemId: cmd.itemId || null, name: cmd.name, qty: cmd.qty, total: Math.round(cmd.unit * cmd.qty), cost });
             save(); render();
             toast(`📱 بيع نقدي جديد من الهاتف: ${cmd.name}`);
             if (cmd.print && typeof saleRcpt === 'function') setTimeout(() => saleRcpt(saleId), 200);
-        } else if (cmd.type === 'add_debt_sale') {
+        }
+        // 6. بيع بالآجل
+        else if (cmd.type === 'add_debt_sale') {
             let cost = 0;
             if (cmd.itemId) {
                 const it = S.items.find(x => x.id == cmd.itemId);
-                if (it) { it.qty -= cmd.qty; cost = Math.round(it.cost * cmd.qty); }
+                if (it) { it.qty = Math.max(0, it.qty - cmd.qty); cost = Math.round(it.cost * cmd.qty); }
             }
             const debtId = uid();
             const tot = Math.round(cmd.unit * cmd.qty);
-            S.debts.push({ id: debtId, custId: cmd.custId, item: cmd.name, itemId: cmd.itemId || null, qty: cmd.qty, cost, price: tot, down: cmd.down || 0, date: today(), due: '', payments: [] });
+            S.debts.push({ id: debtId, custId: Number(cmd.custId), item: cmd.name, itemId: cmd.itemId || null, qty: cmd.qty, cost, price: tot, down: n0(cmd.down), date: today(), due: '', payments: [] });
             save(); render();
             toast(`📱 بيع بالآجل جديد من الهاتف: ${cmd.name}`);
             if (cmd.print && typeof debtSaleRcpt80 === 'function') setTimeout(() => debtSaleRcpt80(debtId), 200);
-        } else if (cmd.type === 'add_purchase') {
-            const qty = Number(cmd.qty) || 1;
-            const cost = Number(cmd.cost) || 0;
-            const price = Number(cmd.price) || cost;
+        }
+        // 7. شراء بضاعة من مورد
+        else if (cmd.type === 'add_purchase') {
+            const qty = parseFloat(cmd.qty) || 1;
+            const cost = n0(cmd.cost);
+            const price = n0(cmd.price) || Math.round(cost * 1.15);
             const totPur = Math.round(qty * cost);
-            const paid = Number(cmd.paid) || 0;
+            const paid = n0(cmd.paid);
 
             if (cmd.itemId) {
                 const it = S.items.find(x => x.id == cmd.itemId);
                 if (it) { it.qty = Math.round((it.qty + qty) * 100) / 100; it.cost = cost; if (price > 0) it.price = price; }
             } else {
-                S.items.push({ id: uid(), name: cmd.name, qty, cost, price });
+                S.items.push({ id: uid(), name: cmd.name, qty, cost, price, min: 3 });
             }
-            if (cmd.suppId) {
-                const supList = S.suppliers || S.supps || [];
-                const sp = supList.find(x => x.id == cmd.suppId);
+            const rawSupId = String(cmd.suppId || '');
+            const supId = rawSupId.startsWith('sup_') ? rawSupId.slice(4) : rawSupId;
+            if (supId) {
+                const sp = (S.suppliers || []).find(x => String(x.id) === supId);
                 if (sp) {
-                    const remainSupp = totPur - paid;
-                    if (typeof sp.bal === 'number') sp.bal += remainSupp;
-                    if (Array.isArray(sp.txs)) sp.txs.push({ id: uid(), type: 'in', amount: remainSupp, note: `شراء ${cmd.name} (${qty}) من الهاتف`, date: today() });
+                    sp.debts.push({ id: uid(), amount: totPur, date: today(), note: `شراء ${cmd.name} (${qty}×${fmt(cost)}) من الهاتف` });
+                    if (paid > 0) sp.payments.push({ id: uid(), amount: paid, date: today(), note: `دفعة شراء ${cmd.name} من الهاتف` });
                 }
-            }
-            if (paid > 0 && S.cash) {
-                S.cash.push({ id: uid(), type: 'out', amount: paid, note: `دفعة شراء ${cmd.name} (ريموت)`, date: today() });
+            } else if (paid > 0) {
+                S.expenses.push({ id: uid(), cat: 'شراء بضاعة للمخزن', amount: paid, date: today(), note: `شراء ${cmd.name} من الهاتف` });
             }
             save(); render();
             toast(`📱 تم تسجيل شراء بضاعة من الهاتف: ${cmd.name}`);
-        } else if (cmd.type === 'upsert_item') {
+        }
+        // 8. إضافة أو تعديل مادة بالمخزن
+        else if (cmd.type === 'upsert_item') {
             if (cmd.itemId) {
                 const it = S.items.find(x => x.id == cmd.itemId);
                 if (it) { it.name = cmd.name; it.qty = cmd.qty; it.cost = cmd.cost; it.price = cmd.price; }
             } else {
-                S.items.push({ id: uid(), name: cmd.name, qty: cmd.qty, cost: cmd.cost, price: cmd.price });
+                S.items.push({ id: uid(), name: cmd.name, qty: cmd.qty, cost: cmd.cost, price: cmd.price, min: 3 });
             }
             save(); render();
             toast(`📱 تم تحديث المخزن من الهاتف: ${cmd.name}`);
-        } else if (cmd.type === 'add_customer') {
+        }
+        // 9. إضافة زبون جديد
+        else if (cmd.type === 'add_customer') {
             const newId = uid();
             S.customers.push({ id: newId, name: cmd.name, phone: cmd.phone || '', addr: cmd.addr || '', gName: cmd.gName || '', gPhone: cmd.gPhone || '', docs: cmd.docs || {} });
             save(); render();
             toast(`📱 تمت إضافة الزبون (${cmd.name}) ومستمسكاته من الهاتف`);
-        } else if (cmd.type === 'cloud_backup') {
+        }
+        // 10. نسخ احتياطي سحابي
+        else if (cmd.type === 'cloud_backup') {
             toast('☁️ جاري رفع نسخة احتياطية للسحابة بأمر من الهاتف...');
-            if (typeof syncPush === 'function') syncPush();
-        } else if (cmd.type === 'lock_pc') {
+            if (typeof pushFullDataAndUsers === 'function') pushFullDataAndUsers();
+            if (typeof syncCustomersToCloud === 'function') syncCustomersToCloud();
+        }
+        // 11. قفل الشاشة عن بعد
+        else if (cmd.type === 'lock_pc') {
             toast('🔒 تم قفل الشاشة عن بُعد من هاتف التاجر');
-            if (typeof lockApp === 'function') lockApp();
-            else if (typeof logoutUser === 'function') logoutUser();
+            if (typeof logoutUser === 'function') logoutUser();
         }
         pushRemoteSnapshot();
     }
