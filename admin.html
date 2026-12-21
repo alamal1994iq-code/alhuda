@@ -8296,7 +8296,6 @@ window.openQuickCustomerQRSearchModal = function() {
 // نظام ريموت تحكم التاجر عبر الباركود (QR Remote Control)
 // =========================================================================
 (function initMerchantRemoteControl() {
-    // 1. توليد أو استرجاع جلسة ورمز PIN خاص بالتاجر
     if (!S.remoteCfg) {
         S.remoteCfg = {
             session: 'rem_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
@@ -8305,7 +8304,6 @@ window.openQuickCustomerQRSearchModal = function() {
         save();
     }
 
-    // 2. إضافة زر "📱 باركود تحكم التاجر" في الصفحة الرئيسية تلقائياً
     function injectRemoteBtn() {
         const hub = document.querySelector('.hub-grid, .cards-grid, #hub-cards, .grid');
         if (!hub || document.getElementById('btn-merchant-remote')) return;
@@ -8320,7 +8318,6 @@ window.openQuickCustomerQRSearchModal = function() {
     new MutationObserver(injectRemoteBtn).observe(document.body, { childList: true, subtree: true });
     setTimeout(injectRemoteBtn, 300);
 
-    // 3. استخراج رابط Firebase ورابط الاستضافة من إعدادات النظام الحالية
     function getRemoteUrls() {
         const dbUrl = (typeof FIREBASE_DB_URL !== 'undefined' && FIREBASE_DB_URL) ? FIREBASE_DB_URL : '';
         const ghBase = (typeof CUSTOMER_PORTAL_URL !== 'undefined' && CUSTOMER_PORTAL_URL) ? CUSTOMER_PORTAL_URL.replace(/\/+$/, '') : '';
@@ -8328,8 +8325,6 @@ window.openQuickCustomerQRSearchModal = function() {
         return { dbUrl: dbUrl.replace(/\/+$/, ''), hostBase };
     }
 
-    // 4. نافذة عرض باركود التحكم ورمز PIN (توليد محلي أوفلاين 100%)
-    // 4. نافذة عرض باركود التحكم ورمز PIN (مطابقة لنظام باركود المستمسكات 100%)
     window.openMerchantRemoteModal = function() {
         const { dbUrl, hostBase } = getRemoteUrls();
         if (!dbUrl || dbUrl === 'https://firebaseio.com') {
@@ -8358,18 +8353,7 @@ window.openQuickCustomerQRSearchModal = function() {
             </div>
         `, null, false);
     };
-        if (window.QRCode) {
-            setTimeout(renderLocalQR, 40);
-        } else {
-            const sc = document.createElement('script');
-            sc.src = 'https://cloudflare.com';
-            sc.onload = renderLocalQR;
-            sc.onerror = renderLocalQR;
-            document.head.appendChild(sc);
-        }
-    };
 
-    // 5. رفع ملخص البيانات الحالي للهاتف (Snapshot)
     async function pushRemoteSnapshot() {
         const { dbUrl } = getRemoteUrls();
         if (!dbUrl || dbUrl === 'https://firebaseio.com') return;
@@ -8413,7 +8397,6 @@ window.openQuickCustomerQRSearchModal = function() {
         } catch (e) {}
     }
 
-    // 6. الاستماع الفوري لأوامر الهاتف وتنفيذها في الحاسبة
     const processedCmds = new Set();
     async function pollRemoteCommands() {
         const { dbUrl } = getRemoteUrls();
@@ -8426,10 +8409,7 @@ window.openQuickCustomerQRSearchModal = function() {
             for (const [key, cmd] of Object.entries(cmds)) {
                 if (!cmd || processedCmds.has(key)) continue;
                 processedCmds.add(key);
-
-                // حذف الأمر من السحابة فور استلامه لمنع التكرار
                 fetch(`${dbUrl}/remote_ctrl/${encodeURIComponent(S.remoteCfg.session)}/commands/${key}.json`, { method: 'DELETE' });
-
                 executeRemoteCommand(cmd);
             }
         } catch (e) {}
@@ -8485,15 +8465,12 @@ window.openQuickCustomerQRSearchModal = function() {
             if (typeof lockApp === 'function') lockApp();
             else if (typeof logoutUser === 'function') logoutUser();
         }
-
         pushRemoteSnapshot();
     }
 
-    // مزامنة دورية خفيفة كل 4 ثوانٍ
     setInterval(pollRemoteCommands, 4000);
     setTimeout(pushRemoteSnapshot, 2000);
 })();
-
 </script>
 
 </body>
