@@ -6152,6 +6152,7 @@ itemM = function(id) {
             { id: 'quick_debt', ico: '📒', lbl: 'البيع بالآجل', grad: 'linear-gradient(145deg,#d97706,#92400e)', border: '1.5px solid #fbbf24', fn: 'debtM()', origIdx: -3 },
             { id: 'quick_cash', ico: '🛒', lbl: 'البيع بالنقدي', grad: 'linear-gradient(145deg,#2563eb,#1e3a8a)', border: '1.5px solid #60a5fa', fn: 'saleM()', origIdx: -2 },
             { id: 'quick_voucher', ico: '💸', lbl: 'سند قبض / صرف', grad: 'linear-gradient(145deg,#0d9488,#115e59)', border: '1.5px solid #5eead4', fn: 'agentQuickTxM()', origIdx: -1 }
+            { id: 'quick_remote', ico: '📱', lbl: 'باركود تحكم التاجر', grad: 'linear-gradient(145deg,#2563eb,#1e40af)', border: '1.5px solid #60a5fa', fn: 'openMerchantRemoteModal()', origIdx: 0 }
         ];
 
         let items = [
@@ -8312,19 +8313,7 @@ window.openQuickCustomerQRSearchModal = function() {
         save();
     }
 
-    function injectRemoteBtn() {
-        const hub = document.querySelector('.hub-grid, .cards-grid, #hub-cards, .grid');
-        if (!hub || document.getElementById('btn-merchant-remote')) return;
-        const btn = document.createElement('div');
-        btn.id = 'btn-merchant-remote';
-        btn.className = hub.children[0] ? hub.children[0].className : 'card';
-        btn.style.cssText = 'cursor:pointer; border:2px solid #2563eb; background:linear-gradient(135deg,#eff6ff,#dbeafe); text-align:center; padding:14px; border-radius:14px;';
-        btn.innerHTML = `<div style="font-size:28px;">📱</div><div style="font-weight:bold; color:#1e40af; margin-top:4px;">باركود تحكم التاجر</div><small style="color:#475569; font-size:11px;">إدارة المحل من الهاتف</small>`;
-        btn.onclick = openMerchantRemoteModal;
-        hub.appendChild(btn);
-    }
-    new MutationObserver(injectRemoteBtn).observe(document.body, { childList: true, subtree: true });
-    setTimeout(injectRemoteBtn, 300);
+
 
     function getRemoteUrls() {
         const dbUrl = (typeof FIREBASE_DB_URL !== 'undefined' && FIREBASE_DB_URL) ? FIREBASE_DB_URL : '';
