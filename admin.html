@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>muhh</title>
-<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - muhh">
-<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — muhh">
+<title>aqsaty</title>
+<meta property="og:title" content="نظام السندباد لإدارة الأقساط والمبيعات - aqsaty">
+<meta property="og:description" content="نظام السندباد لإدارة الأقساط والمبيعات — aqsaty">
 <meta property="og:image" content="https://alamal1994iq-code.github.io/alhuda/sindbad-logo.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -1489,7 +1489,7 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 
     const w = window.open('', '_blank');
     w.document.write(`
-        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>muhh</title>
+        <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>aqsaty</title>
         <style>
             body { font-family: Tahoma, Arial, sans-serif; padding: 20px; color: #0f172a; }
             .hdr { text-align: center; border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 16px; }
@@ -1529,11 +1529,11 @@ function printSupplierStmt(id, fromDate = '', toDate = '', isFiltered = false) {
 let lastP={h:'',w:true};
 function doPrint(html,size){const w=size=='80';lastP={h:html,w};$('#pa').className=w?'t80':'a4';$('#pa').innerHTML=html;$('#ps').textContent=w?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:12mm}';
 modal('معاينة الطباعة',`<div class="pv" style="border:1px dashed #94a3b8;padding:8px;background:#fff;${w?'max-width:302px;margin:auto;':''}">${html}</div><div style="margin-top:10px;text-align:center"><button type="button" class="btn" onclick="tryPrint()">🖨 طباعة</button><button type="button" class="btn l" onclick="openWin()">فتح في نافذة جديدة</button><button type="button" class="btn o" onclick="dlRcpt()">⬇️ تنزيل كملف</button></div><p class="mu" style="margin-top:10px;font-size:12px;text-align:center">إذا لم تعمل الطباعة هنا فالسبب قيود المعاينة. نزّل الوصل كملف، أو افتح ملف النظام مباشرة في Chrome ثم اطبع.</p>`,null,!w)}
-function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhh</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
+function dlRcpt(){try{const h=`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>aqsaty</title><style>body{font-family:Tahoma,Arial;font-size:13px;${lastP.w?'width:72mm;':'max-width:780px;margin:auto;'}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();toast('تم التنزيل. افتح الملف واطبعه')}catch(e){toast('التنزيل غير متاح في هذه المعاينة')}}
 function tryPrint(){try{window.print()}catch(e){alert('الطباعة غير متاحة هنا. افتح الملف مباشرة في المتصفح أو استخدم "فتح في نافذة جديدة"')}}
 function openWin(){const w=window.open('','_blank');if(!w){alert('المتصفح منع النافذة المنبثقة. افتح ملف النظام مباشرة في المتصفح للطباعة');return}
-w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>muhh</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
+w.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>aqsaty</title><style>@page{size:${lastP.w?'80mm auto;margin:3mm':'A4;margin:12mm'}}body{font-family:Tahoma,Arial;font-size:${lastP.w?12:13}px;${lastP.w?'width:72mm;':''}}table{width:100%;border-collapse:collapse}td,th{padding:4px;border-bottom:1px dashed #888;text-align:right}h2,h3,h4{text-align:center;margin:4px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>${lastP.h}</body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},400)}
 const shopInfo=()=>(S.shopPhone||S.shopAddr)?`<div style="text-align:center">${S.shopPhone?'📞 '+esc(S.shopPhone):''}${S.shopPhone&&S.shopAddr?' — ':''}${S.shopAddr?'📍 '+esc(S.shopAddr):''}</div>`:'';
 const head=t=>`<h3>${esc(S.shop)}</h3>${shopInfo()}<h4>${t}</h4><div style="text-align:center">${new Date().toLocaleString('ar-IQ')}</div><hr>`;
 function rcpt(cid,pid){const c=S.contracts.find(x=>x.id==cid),p=c.payments.find(x=>x.id==pid),s=cs(c);
@@ -2188,7 +2188,7 @@ function printSalesReport(){
 const shopName = S.shop || 'نظام سِندباد';
   
   const w=window.open('','','width=850,height=700');
-  w.document.write(`<html dir="rtl" lang="ar"><head><title>muhh</title>
+  w.document.write(`<html dir="rtl" lang="ar"><head><title>aqsaty</title>
   <style>
     body{font-family:Tahoma,Arial,sans-serif;padding:20px;color:#111}
     .hdr{text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:15px}
@@ -5005,7 +5005,7 @@ document.addEventListener('click', (e) => {
 // ==========================================
 
 // المزامنة السحابية الموحدة
-const SYNC_NODE = 'private_sync_muhh2027';
+const SYNC_NODE = 'private_sync_aqsaty2027';
 let cloudLastTs = Number(localStorage.getItem('aksat_last_sync_ts') || 0);
 let cloudLock = false;
 let lastPushedHash = "";
@@ -5072,7 +5072,7 @@ setInterval(() => {
 window.addEventListener('click', () => setTimeout(pushFullDataAndUsers, 700));
 
 function updateTabTitle() {
-    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - muhh';
+    document.title = (S.shop && S.shop !== 'اسم المكتب') ? S.shop : 'نظام السندباد لإدارة الأقساط والمبيعات - aqsaty';
 }
 updateTabTitle();
 const origSaveSetForTitle = saveSet;
@@ -6134,7 +6134,7 @@ itemM = function(id) {
                 bar.className = 'top-back-bar';
                 bar.innerHTML = `
                     <button type="button" class="btn" style="background:linear-gradient(135deg,#0f766e,#14b8a6);font-size:14px;padding:8px 16px;" onclick="backToHub()">🏠 رجوع للقائمة الرئيسية</button>
-                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - muhh')}</span>
+                    <span style="font-weight:bold;color:#cbd5e1;">${esc(S.shop || 'نظام السندباد لإدارة الأقساط والمبيعات - aqsaty')}</span>
                 `;
                 main.prepend(bar);
             }
@@ -6152,7 +6152,8 @@ itemM = function(id) {
             { id: 'quick_debt', ico: '📒', lbl: 'البيع بالآجل', grad: 'linear-gradient(145deg,#d97706,#92400e)', border: '1.5px solid #fbbf24', fn: 'debtM()', origIdx: -3 },
             { id: 'quick_cash', ico: '🛒', lbl: 'البيع بالنقدي', grad: 'linear-gradient(145deg,#2563eb,#1e3a8a)', border: '1.5px solid #60a5fa', fn: 'saleM()', origIdx: -2 },
             { id: 'quick_voucher', ico: '💸', lbl: 'سند قبض / صرف', grad: 'linear-gradient(145deg,#0d9488,#115e59)', border: '1.5px solid #5eead4', fn: 'agentQuickTxM()', origIdx: -1 },
-            { id: 'quick_remote', ico: '📱', lbl: 'باركود تحكم التاجر', grad: 'linear-gradient(145deg,#2563eb,#1e40af)', border: '1.5px solid #60a5fa', fn: 'openMerchantRemoteModal()', origIdx: 0 }
+                   { id: 'quick_remote', ico: '📱', lbl: 'باركود تحكم التاجر', grad: 'linear-gradient(145deg,#2563eb,#1e40af)', border: '1.5px solid #60a5fa', fn: 'openMerchantRemoteModal()', origIdx: 0 }
+
         ];
 
         let items = [
@@ -6327,7 +6328,7 @@ itemM = function(id) {
 <!-- ========================================== -->
 <script>
 (function initTrialGuard() {
-    const TRIAL_EXPIRY = '2026-12-22'; // يتم تعديلها تلقائياً من ملف التجهيز
+    const TRIAL_EXPIRY = '2026-12-27'; // يتم تعديلها تلقائياً من ملف التجهيز
     const TRIAL_DAYS_TOTAL = '1';     // يتم تعديلها تلقائياً من ملف التجهيز
     const DEV_NAME = "محمد الشمري";
     const DEV_PHONE = "07838102943";
@@ -8312,7 +8313,6 @@ window.openQuickCustomerQRSearchModal = function() {
         };
         save();
     }
-
 
 
     function getRemoteUrls() {
