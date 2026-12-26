@@ -8635,6 +8635,50 @@ window.openQuickCustomerQRSearchModal = function() {
     setInterval(pollRemoteCommands, 4000);
     setTimeout(pushRemoteSnapshot, 2000);
 })();
+// 1. تعريف الدالة المفقودة لطباعة وصل التسديد السريع (80mm و A4)
+window.printQuickInstReceipt = function(cid, pid, size) {
+    const c = (S.contracts || []).find(x => String(x.id) === String(cid));
+    if (!c) return toast('العقد غير موجود');
+    const p = (c.payments || []).find(x => String(x.id) === String(pid));
+    if (!p) return toast('الدفعة غير موجودة');
+    const st = cs(c);
+    const u = cu(c);
+
+    if (size === '80') {
+        rcpt(c.id, p.id);
+    } else {
+        doPrint(`
+            <h2 style="text-align:center">${esc(S.shop)}</h2>${shopInfo()}
+            <h3>وصل تسديد قسط (A4)</h3>
+            <div style="text-align:center">رقم السند: <b>${esc(p.vNo || '—')}</b> — التاريخ: <b>${esc(p.date)}</b></div><hr>
+            <table style="width:100%; margin-bottom:10px;">
+                <tr><td><b>اسم الزبون:</b> ${esc(u.name)}</td><td><b>الهاتف:</b> ${esc(u.phone || '—')}</td></tr>
+                <tr><td><b>المادة:</b> ${esc(c.item)}</td><td><b>رقم العقد:</b> ${esc(c.vNo || '—')}</td></tr>
+            </table>
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; font-size:15px; line-height:2;">
+                <div>المبلغ المستلم حالياً: <b class="grn">${fmt(p.amount)}</b></div>
+                <div>إجمالي المسدد (شاملاً المقدمة): <b>${fmt(st.collected)}</b></div>
+                <div>المبلغ المتبقي بذمة الزبون: <b class="red">${fmt(st.remain)}</b></div>
+                ${st.nx ? `<div>تاريخ القسط القادم: <b>${st.nx.date}</b></div>` : ''}
+            </div>
+        `, 'a4');
+    }
+};
+
+// 2. تصحيح دالة المزامنة السحابية الفورية
+window.pushCloudSync = function() {
+    if (typeof pushFullDataAndUsers === 'function') pushFullDataAndUsers();
+};
+
+// 3. تصحيح دالة تصفير البيانات لتحدث الواجهة وتحفظ فوراً
+window.resetDb = function() {
+    needCap(() => askDel('سيتم حذف جميع البيانات نهائياً! هل أنت متأكد؟', () => {
+        S = def();
+        save();
+        render();
+        toast('✅ تم تصفير جميع البيانات بنجاح');
+    }));
+};
 
 </script>
 
